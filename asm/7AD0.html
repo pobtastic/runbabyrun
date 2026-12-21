@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Routine at 7AD0</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Routine at 7AD0. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Routine at 7AD0" />
+<meta property="og:description" content="Run Baby Run: Routine at 7AD0. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7AD0.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7AD0.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Routine at 7AD0",
+"name": "Run Baby Run: Routine at 7AD0",
+"description": "Run Baby Run: Routine at 7AD0. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7AD0.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 7AD0"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7AD0.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7ACC.html">7ACC</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7ad0">Map</a></td>
+<td class="next">
+Next: <a href="7B08.html">7B08</a>
+</td>
+</tr>
+</table>
+<div class="description">7AD0: Prepare Oxford Brewery</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="7924.html">Start_NextMaze</a>.
+</div>
+<div class="paragraph">
+Changes the drawing routines so that they draw this maze.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Prepare_OxfordBrewery</td>
+<td class="address-2"><span id="7ad0"></span>7AD0</td>
+<td class="instruction">LD HL,$7EF8</td>
+<td class="comment-1" rowspan="6">Change the map address at <a href="7EF4.html#7ef7">7EF8</a> to <a href="7B0C.html">Maze_OxfordBrewery</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ad3"></span>7AD3</td>
+<td class="instruction">LD B,$0C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ad5"></span>7AD5</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ad6"></span>7AD6</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ad7"></span>7AD7</td>
+<td class="instruction">LD B,$7B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ad9"></span>7AD9</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ada"></span>7ADA</td>
+<td class="instruction">LD HL,$7EFF</td>
+<td class="comment-1" rowspan="3">Change the wall colour at <a href="7EF4.html#7efe">7EFF</a> to INK:MAGENTA, PAPER:WHITE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7add"></span>7ADD</td>
+<td class="instruction">LD B,$3B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7adf"></span>7ADF</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ae0"></span>7AE0</td>
+<td class="instruction">LD HL,$7F13</td>
+<td class="comment-1" rowspan="3">Change the road colour at <a href="7EF4.html#7f12">7F13</a> to INK:CYAN, PAPER:BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ae3"></span>7AE3</td>
+<td class="instruction">LD B,$05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ae5"></span>7AE5</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ae6"></span>7AE6</td>
+<td class="instruction">LD HL,$7F20</td>
+<td class="comment-1" rowspan="6">Change the position of the name at <a href="7F1D.html#7f1f">7F20</a> to 4063 (screen buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ae9"></span>7AE9</td>
+<td class="instruction">LD B,$63</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7aeb"></span>7AEB</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7aec"></span>7AEC</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7aed"></span>7AED</td>
+<td class="instruction">LD B,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7aef"></span>7AEF</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7af0"></span>7AF0</td>
+<td class="instruction">LD HL,$7F23</td>
+<td class="comment-1" rowspan="6">Change the name address at <a href="7F1D.html#7f22">7F23</a> to <a href="7BA5.html">MazeName_OxfordBrewery</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7af3"></span>7AF3</td>
+<td class="instruction">LD B,$A5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7af5"></span>7AF5</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7af6"></span>7AF6</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7af7"></span>7AF7</td>
+<td class="instruction">LD B,$7B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7af9"></span>7AF9</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7afa"></span>7AFA</td>
+<td class="instruction">LD HL,$7F1E</td>
+<td class="comment-1" rowspan="3">Change the length of the name at <a href="7F1D.html">7F1E</a> to 0E characters.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7afd"></span>7AFD</td>
+<td class="instruction">LD B,$0E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7aff"></span>7AFF</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b00"></span>7B00</td>
+<td class="instruction">LD HL,$6A62</td>
+<td class="comment-1" rowspan="2">Change the wall tile at <a href="6A41.html#6a61">6A62</a> to the one in <a href="6CD4.html">Graphics_WallTiles</a> for this maze.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b03"></span>7B03</td>
+<td class="instruction">LD (HL),$F4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7b05"></span>7B05</td>
+<td class="instruction">JP <a href="7EF4.html">Draw_MazeColours</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="7EF4.html">Draw_MazeColours</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7ACC.html">7ACC</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7ad0">Map</a></td>
+<td class="next">
+Next: <a href="7B08.html">7B08</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../dec/asm/31440.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

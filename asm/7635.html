@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Routine at 7635</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Routine at 7635. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Routine at 7635" />
+<meta property="og:description" content="Run Baby Run: Routine at 7635. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7635.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7635.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Routine at 7635",
+"name": "Run Baby Run: Routine at 7635",
+"description": "Run Baby Run: Routine at 7635. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7635.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 7635"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7635.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7630.html">7630</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7635">Map</a></td>
+<td class="next">
+Next: <a href="76B7.html">76B7</a>
+</td>
+</tr>
+</table>
+<div class="description">7635: Move Player Right</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="6CFD.html">Move_Player</a>.
+</div>
+<div class="paragraph">
+Moves the player's car right by one cell. If there's a wall in the way then the car stays where it is, and the chase cars catch up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Player_Right</td>
+<td class="address-2"><span id="7635"></span>7635</td>
+<td class="instruction">LD HL,$660F</td>
+<td class="comment-1" rowspan="6">Copy the front position of the player from *<a href="660F.html">Player_FrontPosition</a> to <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7638"></span>7638</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7639"></span>7639</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="763a"></span>763A</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="763b"></span>763B</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="763c"></span>763C</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="763d"></span>763D</td>
+<td class="instruction">CALL <a href="7563.html">Convert_ToAttributeAddress</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7563.html">Convert_ToAttributeAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7640"></span>7640</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move right by one cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7641"></span>7641</td>
+<td class="instruction">LD BC,$65E9</td>
+<td class="comment-1" rowspan="4">Jump to <a href="7635.html#7651">Move_Player_Right_RoadClear</a> if the cell isn't the wall colour in *<a href="65E9.html">Wall_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7644"></span>7644</td>
+<td class="instruction">LD A,(BC)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7645"></span>7645</td>
+<td class="instruction">CP (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7646"></span>7646</td>
+<td class="instruction">JR NZ,<a href="7635.html#7651">Move_Player_Right_RoadClear</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7648"></span>
+<div class="comments">
+<div class="paragraph">
+The car has hit a wall.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7648"></span>7648</td>
+<td class="instruction">CALL <a href="7531.html">Reduce_CarDistances</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7531.html">Reduce_CarDistances</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="764b"></span>764B</td>
+<td class="instruction">CALL <a href="7549.html">Remove_TrailMove</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7549.html">Remove_TrailMove</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="764e"></span>764E</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1">No operation.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="764f"></span>764F</td>
+<td class="instruction">JR <a href="7635.html#76b6">Move_Player_Right_Return</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="7635.html#76b6">Move_Player_Right_Return</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7651"></span>
+<div class="comments">
+<div class="paragraph">
+The road is clear, so rub out the front of the car.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Player_Right_RoadClear</td>
+<td class="address-2"><span id="7651"></span>7651</td>
+<td class="instruction">LD HL,$660F</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the front position of the player, at <a href="660F.html">Player_FrontPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7654"></span>7654</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="1">Set a counter for the 08 pixel rows of the cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7656"></span>7656</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="5">Copy the position to <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7657"></span>7657</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7658"></span>7658</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7659"></span>7659</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="765a"></span>765A</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Player_Right_ClearFront_Loop</td>
+<td class="address-2"><span id="765b"></span>765B</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="2">Clear a pixel row, and move down one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="765d"></span>765D</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="765e"></span>765E</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the row counter by one, and jump back to <a href="7635.html#765b">Move_Player_Right_ClearFront_Loop</a> until the cell is clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="765f"></span>765F</td>
+<td class="instruction">JR NZ,<a href="7635.html#765b">Move_Player_Right_ClearFront_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7661"></span>
+<div class="comments">
+<div class="paragraph">
+Rub out the rear of the car.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7661"></span>7661</td>
+<td class="instruction">LD HL,$6611</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the rear position of the player, at <a href="660F.html#6611">Player_RearPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7664"></span>7664</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="1">Set a counter for the 08 pixel rows of the cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7666"></span>7666</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="5">Copy the position to <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7667"></span>7667</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7668"></span>7668</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7669"></span>7669</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="766a"></span>766A</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Player_Right_ClearRear_Loop</td>
+<td class="address-2"><span id="766b"></span>766B</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="2">Clear a pixel row, and move down one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="766d"></span>766D</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="766e"></span>766E</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the row counter by one, and jump back to <a href="7635.html#766b">Move_Player_Right_ClearRear_Loop</a> until the cell is clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="766f"></span>766F</td>
+<td class="instruction">JR NZ,<a href="7635.html#766b">Move_Player_Right_ClearRear_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7671"></span>
+<div class="comments">
+<div class="paragraph">
+The rear of the car moves to where the front was.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7671"></span>7671</td>
+<td class="instruction">LD DE,$6611</td>
+<td class="comment-1" rowspan="4">Copy *<a href="660F.html">Player_FrontPosition</a> to *<a href="660F.html#6611">Player_RearPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7674"></span>7674</td>
+<td class="instruction">LD HL,$660F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7677"></span>7677</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7679"></span>7679</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="767b"></span>767B</td>
+<td class="instruction">LD DE,$665B</td>
+<td class="comment-1" rowspan="4">Copy the previous front position from *<a href="6659.html#665e">Player_Trail_Previous</a> to *<a href="6659.html#665b">Player_Trail_Rear</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="767e"></span>767E</td>
+<td class="instruction">LD HL,$665E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7681"></span>7681</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7683"></span>7683</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7685"></span>
+<div class="comments">
+<div class="paragraph">
+Move the front of the car right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7685"></span>7685</td>
+<td class="instruction">LD HL,$660F</td>
+<td class="comment-1" rowspan="4">Load the front position from *<a href="660F.html">Player_FrontPosition</a> into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7688"></span>7688</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7689"></span>7689</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="768a"></span>768A</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="768b"></span>768B</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1">Move right by one cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="768c"></span>768C</td>
+<td class="instruction">LD HL,$660F</td>
+<td class="comment-1" rowspan="4">Write the new front position to *<a href="660F.html">Player_FrontPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="768f"></span>768F</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7690"></span>7690</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7691"></span>7691</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7692"></span>7692</td>
+<td class="instruction">LD HL,$6659</td>
+<td class="comment-1" rowspan="4">Write the new front position to *<a href="6659.html">Player_Trail</a> as well.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7695"></span>7695</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7696"></span>7696</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7697"></span>7697</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7698"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the front of the car.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7698"></span>7698</td>
+<td class="instruction">LD HL,$65A8</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the front of the car facing right, at <a href="65A6.html#65a8">CarFacingRight_Front</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="769b"></span>769B</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="1">Set a counter for the 08 pixel rows of the cell.</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Player_Right_DrawFront_Loop</td>
+<td class="address-2"><span id="769d"></span>769D</td>
+<td class="instruction">LDI</td>
+<td class="comment-1" rowspan="3">Copy a byte to the screen, and move down one pixel row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="769f"></span>769F</td>
+<td class="instruction">DEC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76a0"></span>76A0</td>
+<td class="instruction">INC D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76a1"></span>76A1</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the row counter by one, and jump back to <a href="7635.html#769d">Move_Player_Right_DrawFront_Loop</a> until the cell is drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76a2"></span>76A2</td>
+<td class="instruction">JR NZ,<a href="7635.html#769d">Move_Player_Right_DrawFront_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="76a4"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the rear of the car.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76a4"></span>76A4</td>
+<td class="instruction">LD HL,$6611</td>
+<td class="comment-1" rowspan="4">Load the rear position from *<a href="660F.html#6611">Player_RearPosition</a> into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76a7"></span>76A7</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76a8"></span>76A8</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76a9"></span>76A9</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76aa"></span>76AA</td>
+<td class="instruction">LD HL,$65B2</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the rear of the car facing right, at <a href="65A6.html#65b2">CarFacingRight_Rear</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76ad"></span>76AD</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="1">Set a counter for the 08 pixel rows of the cell.</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Player_Right_DrawRear_Loop</td>
+<td class="address-2"><span id="76af"></span>76AF</td>
+<td class="instruction">LDI</td>
+<td class="comment-1" rowspan="3">Copy a byte to the screen, and move down one pixel row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76b1"></span>76B1</td>
+<td class="instruction">DEC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76b2"></span>76B2</td>
+<td class="instruction">INC D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76b3"></span>76B3</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the row counter by one, and jump back to <a href="7635.html#76af">Move_Player_Right_DrawRear_Loop</a> until the cell is drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="76b4"></span>76B4</td>
+<td class="instruction">JR NZ,<a href="7635.html#76af">Move_Player_Right_DrawRear_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label">Move_Player_Right_Return</td>
+<td class="address-2"><span id="76b6"></span>76B6</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7630.html">7630</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7635">Map</a></td>
+<td class="next">
+Next: <a href="76B7.html">76B7</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../dec/asm/30261.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Routine at 6E8D</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Routine at 6E8D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Routine at 6E8D" />
+<meta property="og:description" content="Run Baby Run: Routine at 6E8D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6E8D.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6E8D.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Routine at 6E8D",
+"name": "Run Baby Run: Routine at 6E8D",
+"description": "Run Baby Run: Routine at 6E8D. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6E8D.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 6E8D"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6E8D.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="6E48.html">6E48</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6e8d">Map</a></td>
+<td class="next">
+Next: <a href="6EBF.html">6EBF</a>
+</td>
+</tr>
+</table>
+<div class="description">6E8D: Check Player Collision</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="6D2A.html">Move_OtherCars</a>.
+</div>
+<div class="paragraph">
+Compares both halves of the player's car with every other car. The list at <a href="660F.html">Player_FrontPosition</a> holds sixteen positions, and each half is compared with the 0F positions after it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Check_PlayerCollision</td>
+<td class="address-2"><span id="6e8d"></span>6E8D</td>
+<td class="instruction">LD HL,$660F</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the player's position, at <a href="660F.html">Player_FrontPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e90"></span>6E90</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1">Set a counter for 02 halves of the car.</td>
+</tr>
+<tr>
+<td class="asm-label">Check_PlayerCollision_Loop</td>
+<td class="address-2"><span id="6e92"></span>6E92</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the half counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e93"></span>6E93</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="3">Load this position into <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e94"></span>6E94</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e95"></span>6E95</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e96"></span>6E96</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the list pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e97"></span>6E97</td>
+<td class="instruction">LD A,$0F</td>
+<td class="comment-1" rowspan="1">Set a counter for 0F other positions.</td>
+</tr>
+<tr>
+<td class="asm-label">Check_PlayerCollision_Compare_Loop</td>
+<td class="address-2"><span id="6e99"></span>6E99</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Load the next position from the list into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e9a"></span>6E9A</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e9b"></span>6E9B</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e9c"></span>6E9C</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e9d"></span>6E9D</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the list pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e9e"></span>6E9E</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="5">Jump to <a href="6E8D.html#6eb5">Check_PlayerCollision_Next</a> if the two positions are different.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e9f"></span>6E9F</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ea0"></span>6EA0</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ea1"></span>6EA1</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ea3"></span>6EA3</td>
+<td class="instruction">JR NZ,<a href="6E8D.html#6eb5">Check_PlayerCollision_Next</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6ea5"></span>
+<div class="comments">
+<div class="paragraph">
+The player has hit something.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ea5"></span>6EA5</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="3">Discard the two list pointers and the half counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ea6"></span>6EA6</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ea7"></span>6EA7</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ea8"></span>6EA8</td>
+<td class="instruction">CALL <a href="7292.html">Play_CrashSound</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7292.html">Play_CrashSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6eab"></span>6EAB</td>
+<td class="instruction">CALL <a href="71DF.html">Score_Wrecks</a></td>
+<td class="comment-1" rowspan="1">Call <a href="71DF.html">Score_Wrecks</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6eae"></span>6EAE</td>
+<td class="instruction">JP <a href="71CD.html">Check_GameOver</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="71CD.html">Check_GameOver</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6eb1"></span>
+<div class="comments">
+<div class="paragraph">
+These bytes are never used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6eb1"></span>6EB1</td>
+<td class="instruction">DEFS $04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6eb5"></span>
+<div class="comments">
+<div class="paragraph">
+There's no collision here, so try the next position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Check_PlayerCollision_Next</td>
+<td class="address-2"><span id="6eb5"></span>6EB5</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the list pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6eb6"></span>6EB6</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the position counter by one, and jump back to <a href="6E8D.html#6e99">Check_PlayerCollision_Compare_Loop</a> until they've all been compared.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6eb7"></span>6EB7</td>
+<td class="instruction">JR NZ,<a href="6E8D.html#6e99">Check_PlayerCollision_Compare_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6eb9"></span>6EB9</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the pointer to this half of the car from the stack, and move on to the other half.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6eba"></span>6EBA</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ebb"></span>6EBB</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the half counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ebc"></span>6EBC</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the half counter by one, and jump back to <a href="6E8D.html#6e92">Check_PlayerCollision_Loop</a> until both halves have been checked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ebd"></span>6EBD</td>
+<td class="instruction">JR NZ,<a href="6E8D.html#6e92">Check_PlayerCollision_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+Continue on to <a href="6EBF.html">Check_ChaseCarCollisions</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="6E48.html">6E48</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6e8d">Map</a></td>
+<td class="next">
+Next: <a href="6EBF.html">6EBF</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../dec/asm/28301.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Routine at 29901</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Routine at 29901. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Routine at 29901" />
+<meta property="og:description" content="Run Baby Run: Routine at 29901. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/29901.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/29901.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Routine at 29901",
+"name": "Run Baby Run: Routine at 29901",
+"description": "Run Baby Run: Routine at 29901. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/29901.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 29901"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/29901.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="29893.html">29893</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#29901">Map</a></td>
+<td class="next">
+Next: <a href="29993.html">29993</a>
+</td>
+</tr>
+</table>
+<div class="description">29901: Move Third Chase Car</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="27946.html">Move_OtherCars</a>.
+</div>
+<div class="paragraph">
+Moves the third chase car along the player's trail.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="29901"></span>
+<div class="comments">
+<div class="paragraph">
+Rub out the front of the car.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_ChaseCar_Third</td>
+<td class="address-2"><span id="29901"></span>29901</td>
+<td class="instruction">LD A,8</td>
+<td class="comment-1" rowspan="1">Set a counter for the 8 pixel rows of the cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29903"></span>29903</td>
+<td class="instruction">LD HL,26139</td>
+<td class="comment-1" rowspan="6">Copy the front position from *<a href="26127.html#26139">ChaseCar_Third_FrontPosition</a> to <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29906"></span>29906</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29907"></span>29907</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29908"></span>29908</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29909"></span>29909</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29910"></span>29910</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29911"></span>29911</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the front position on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label">Move_ChaseCar_Third_ClearFront_Loop</td>
+<td class="address-2"><span id="29912"></span>29912</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="2">Clear a pixel row, and move down one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29914"></span>29914</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29915"></span>29915</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the row counter by one, and jump back to <a href="29901.html#29912">Move_ChaseCar_Third_ClearFront_Loop</a> until the cell is clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29916"></span>29916</td>
+<td class="instruction">JR NZ,<a href="29901.html#29912">Move_ChaseCar_Third_ClearFront_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29918"></span>29918</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the front position from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29919"></span>29919</td>
+<td class="instruction">CALL <a href="30051.html">Convert_ToAttributeAddress</a></td>
+<td class="comment-1" rowspan="1">Call <a href="30051.html">Convert_ToAttributeAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29922"></span>29922</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Copy the attribute address to <span class="register">DE</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29923"></span>29923</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29924"></span>29924</td>
+<td class="instruction">LD HL,26088</td>
+<td class="comment-1" rowspan="3">Set the cell to the road colour, from *<a href="26088.html">Road_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29927"></span>29927</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29928"></span>29928</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="29929"></span>
+<div class="comments">
+<div class="paragraph">
+Rub out the rear of the car.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29929"></span>29929</td>
+<td class="instruction">LD A,8</td>
+<td class="comment-1" rowspan="1">Set a counter for the 8 pixel rows of the cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29931"></span>29931</td>
+<td class="instruction">LD HL,26141</td>
+<td class="comment-1" rowspan="6">Copy the rear position from *<a href="26127.html#26141">ChaseCar_Third_RearPosition</a> to <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29934"></span>29934</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29935"></span>29935</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29936"></span>29936</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29937"></span>29937</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29938"></span>29938</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29939"></span>29939</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the rear position on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label">Move_ChaseCar_Third_ClearRear_Loop</td>
+<td class="address-2"><span id="29940"></span>29940</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="2">Clear a pixel row, and move down one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29942"></span>29942</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29943"></span>29943</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the row counter by one, and jump back to <a href="29901.html#29940">Move_ChaseCar_Third_ClearRear_Loop</a> until the cell is clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29944"></span>29944</td>
+<td class="instruction">JR NZ,<a href="29901.html#29940">Move_ChaseCar_Third_ClearRear_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29946"></span>29946</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the rear position from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29947"></span>29947</td>
+<td class="instruction">CALL <a href="30051.html">Convert_ToAttributeAddress</a></td>
+<td class="comment-1" rowspan="1">Call <a href="30051.html">Convert_ToAttributeAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29950"></span>29950</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Copy the attribute address to <span class="register">DE</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29951"></span>29951</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29952"></span>29952</td>
+<td class="instruction">LD HL,26088</td>
+<td class="comment-1" rowspan="3">Set the cell to the road colour, from *<a href="26088.html">Road_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29955"></span>29955</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29956"></span>29956</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="29957"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="28126.html">Redraw_Cars</a>.
+</div>
+<div class="paragraph">
+Find the place in the trail. Each move takes up five bytes, so multiply the distance by five.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Redraw_ChaseCar_Third</td>
+<td class="address-2"><span id="29957"></span>29957</td>
+<td class="instruction">LD HL,26114</td>
+<td class="comment-1" rowspan="3">Load the distance from *<a href="26112.html#26114">ChaseCar_Third_Distance</a> into <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29960"></span>29960</td>
+<td class="instruction">LD BC,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29963"></span>29963</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29964"></span>29964</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Copy the distance to <span class="register">HL</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29965"></span>29965</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29966"></span>29966</td>
+<td class="instruction">LD A,4</td>
+<td class="comment-1" rowspan="1">Set a counter to add it another 4 times.</td>
+</tr>
+<tr>
+<td class="asm-label">Redraw_ChaseCar_Third_Multiply_Loop</td>
+<td class="address-2"><span id="29968"></span>29968</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">Add the distance again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29969"></span>29969</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the counter by one, and jump back to <a href="29901.html#29968">Redraw_ChaseCar_Third_Multiply_Loop</a> until it's been multiplied by five.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29970"></span>29970</td>
+<td class="instruction">JR NZ,<a href="29901.html#29968">Redraw_ChaseCar_Third_Multiply_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29972"></span>29972</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="4">Point <span class="register">HL</span> at the direction for this move, in the trail at <a href="26201.html#26205">Player_Trail_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29973"></span>29973</td>
+<td class="instruction">LD HL,26205</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29976"></span>29976</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29977"></span>29977</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29978"></span>29978</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the direction of the car.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29979"></span>29979</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="4">Copy both of the positions from the trail to *<a href="26127.html#26139">ChaseCar_Third_FrontPosition</a> and *<a href="26127.html#26141">ChaseCar_Third_RearPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29980"></span>29980</td>
+<td class="instruction">LD DE,26142</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29983"></span>29983</td>
+<td class="instruction">LD BC,4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29986"></span>29986</td>
+<td class="instruction">LDDR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29988"></span>29988</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the positions in the trail.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29989"></span>29989</td>
+<td class="instruction">CALL <a href="30888.html">Draw_Car</a></td>
+<td class="comment-1" rowspan="1">Call <a href="30888.html">Draw_Car</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29992"></span>29992</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="29893.html">29893</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#29901">Map</a></td>
+<td class="next">
+Next: <a href="29993.html">29993</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../../asm/74CD.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

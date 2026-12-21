@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Routine at 6DDE</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Routine at 6DDE. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Routine at 6DDE" />
+<meta property="og:description" content="Run Baby Run: Routine at 6DDE. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6DDE.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6DDE.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Routine at 6DDE",
+"name": "Run Baby Run: Routine at 6DDE",
+"description": "Run Baby Run: Routine at 6DDE. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6DDE.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 6DDE"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6DDE.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="6D2A.html">6D2A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6dde">Map</a></td>
+<td class="next">
+Next: <a href="6E48.html">6E48</a>
+</td>
+</tr>
+</table>
+<div class="description">6DDE: Redraw Cars</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="6FB9.html">Draw_Wrecks</a>.
+</div>
+<div class="paragraph">
+Draws the player and every car which is following. This comes after all of the cars have moved, because clearing the old position of one car can rub out part of another.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6dde"></span>
+<div class="comments">
+<div class="paragraph">
+The player's car is drawn without setting any colours, so the end of <a href="78A8.html">Draw_Car</a> is changed for a moment to make it return early.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Redraw_Cars</td>
+<td class="address-2"><span id="6dde"></span>6DDE</td>
+<td class="instruction">LD HL,$78FE</td>
+<td class="comment-1" rowspan="2">Write C9 (an early return) to *<a href="78A8.html#78fd">78FE</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6de1"></span>6DE1</td>
+<td class="instruction">LD (HL),$C9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6de3"></span>6DE3</td>
+<td class="instruction">LD HL,$78FD</td>
+<td class="comment-1" rowspan="2">Write E1 to *<a href="78A8.html#78fd">Draw_Car_Colour</a>, to take the front position off the stack first.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6de6"></span>6DE6</td>
+<td class="instruction">LD (HL),$E1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6de8"></span>6DE8</td>
+<td class="instruction">LD HL,$665D</td>
+<td class="comment-1" rowspan="2">Fetch the direction of the player from *<a href="6659.html#665d">Player_Trail_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6deb"></span>6DEB</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6dec"></span>6DEC</td>
+<td class="instruction">LD HL,$660F</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the position of the player, at <a href="660F.html">Player_FrontPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6def"></span>6DEF</td>
+<td class="instruction">CALL <a href="78A8.html">Draw_Car</a></td>
+<td class="comment-1" rowspan="1">Call <a href="78A8.html">Draw_Car</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6df2"></span>
+<div class="comments">
+<div class="paragraph">
+Put back the call to <a href="755E.html">Convert_DrawnPosition</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6df2"></span>6DF2</td>
+<td class="instruction">LD HL,$78FE</td>
+<td class="comment-1" rowspan="2">Write 5E to *<a href="78A8.html#78fd">78FE</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6df5"></span>6DF5</td>
+<td class="instruction">LD (HL),$5E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6df7"></span>6DF7</td>
+<td class="instruction">LD HL,$78FD</td>
+<td class="comment-1" rowspan="2">Write CD to *<a href="78A8.html#78fd">Draw_Car_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6dfa"></span>6DFA</td>
+<td class="instruction">LD (HL),$CD</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6dfc"></span>
+<div class="comments">
+<div class="paragraph">
+Redraw the cars which are following the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6dfc"></span>6DFC</td>
+<td class="instruction">LD HL,$65F5</td>
+<td class="comment-1" rowspan="4">Call <a href="77E3.html#781b">Redraw_ChaseCar_First</a> if the first chase car is following the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6dff"></span>6DFF</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e00"></span>6E00</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e02"></span>6E02</td>
+<td class="instruction">CALL Z,<a href="77E3.html#781b">Redraw_ChaseCar_First</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e05"></span>6E05</td>
+<td class="instruction">LD HL,$65F6</td>
+<td class="comment-1" rowspan="4">Call <a href="783F.html#7877">Redraw_ChaseCar_Second</a> if the second chase car is following the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e08"></span>6E08</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e09"></span>6E09</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e0b"></span>6E0B</td>
+<td class="instruction">CALL Z,<a href="783F.html#7877">Redraw_ChaseCar_Second</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e0e"></span>6E0E</td>
+<td class="instruction">LD HL,$65F7</td>
+<td class="comment-1" rowspan="4">Call <a href="74CD.html#7505">Redraw_ChaseCar_Third</a> if the third chase car is following the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e11"></span>6E11</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e12"></span>6E12</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e14"></span>6E14</td>
+<td class="instruction">CALL Z,<a href="74CD.html#7505">Redraw_ChaseCar_Third</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e17"></span>6E17</td>
+<td class="instruction">LD HL,$65F8</td>
+<td class="comment-1" rowspan="4">Call <a href="7469.html#74a1">Redraw_ChaseCar_Fourth</a> if the fourth chase car is following the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e1a"></span>6E1A</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e1b"></span>6E1B</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e1d"></span>6E1D</td>
+<td class="instruction">CALL Z,<a href="7469.html#74a1">Redraw_ChaseCar_Fourth</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e20"></span>6E20</td>
+<td class="instruction">LD HL,$65F9</td>
+<td class="comment-1" rowspan="4">Call <a href="7405.html#743d">Redraw_ChaseCar_Fifth</a> if the fifth chase car is following the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e23"></span>6E23</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e24"></span>6E24</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e26"></span>6E26</td>
+<td class="instruction">CALL Z,<a href="7405.html#743d">Redraw_ChaseCar_Fifth</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e29"></span>6E29</td>
+<td class="instruction">LD HL,$65FA</td>
+<td class="comment-1" rowspan="4">Call <a href="73A1.html#73d9">Redraw_ChaseCar_Sixth</a> if the sixth chase car is following the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e2c"></span>6E2C</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e2d"></span>6E2D</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e2f"></span>6E2F</td>
+<td class="instruction">CALL Z,<a href="73A1.html#73d9">Redraw_ChaseCar_Sixth</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e32"></span>6E32</td>
+<td class="instruction">LD HL,$65FB</td>
+<td class="comment-1" rowspan="4">Jump to <a href="6DDE.html#6e45">Redraw_Cars_Finish</a> unless the gun car is following the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e35"></span>6E35</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e36"></span>6E36</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e38"></span>6E38</td>
+<td class="instruction">JR NZ,<a href="6DDE.html#6e45">Redraw_Cars_Finish</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6e3a"></span>
+<div class="comments">
+<div class="paragraph">
+The gun car has its own colour, so change where <a href="78A8.html">Draw_Car</a> gets the colour from.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e3a"></span>6E3A</td>
+<td class="instruction">LD HL,$7903</td>
+<td class="comment-1" rowspan="2">Change the first colour address at <a href="78A8.html#7902">7903</a> to <a href="65EB.html">GunCar_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e3d"></span>6E3D</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e3e"></span>6E3E</td>
+<td class="instruction">LD HL,$790E</td>
+<td class="comment-1" rowspan="2">Change the second colour address at <a href="78A8.html#790d">790E</a> to <a href="65EB.html">GunCar_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e41"></span>6E41</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e42"></span>6E42</td>
+<td class="instruction">CALL <a href="7328.html#7368">Redraw_FollowingGunCar</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7328.html#7368">Redraw_FollowingGunCar</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Redraw_Cars_Finish</td>
+<td class="address-2"><span id="6e45"></span>6E45</td>
+<td class="instruction">JP <a href="6FB9.html#7052">Finish_Turn</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6FB9.html#7052">Finish_Turn</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="6D2A.html">6D2A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6dde">Map</a></td>
+<td class="next">
+Next: <a href="6E48.html">6E48</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../dec/asm/28126.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

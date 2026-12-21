@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Routine at 6FB9</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Routine at 6FB9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Routine at 6FB9" />
+<meta property="og:description" content="Run Baby Run: Routine at 6FB9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6FB9.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6FB9.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Routine at 6FB9",
+"name": "Run Baby Run: Routine at 6FB9",
+"description": "Run Baby Run: Routine at 6FB9. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6FB9.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 6FB9"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6FB9.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="6EBF.html">6EBF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6fb9">Map</a></td>
+<td class="next">
+Next: <a href="7055.html">7055</a>
+</td>
+</tr>
+</table>
+<div class="description">6FB9: Draw Wrecks</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Draws a flickering warning triangle over both halves of each wrecked chase car.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Wrecks</td>
+<td class="address-2"><span id="6fb9"></span>6FB9</td>
+<td class="instruction">LD HL,$65F5</td>
+<td class="comment-1" rowspan="4">Jump to <a href="6FB9.html#6fd7">Draw_Wrecks_SecondCar</a> unless the first chase car is wrecked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fbc"></span>6FBC</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fbd"></span>6FBD</td>
+<td class="instruction">CP $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fbf"></span>6FBF</td>
+<td class="instruction">JR NZ,<a href="6FB9.html#6fd7">Draw_Wrecks_SecondCar</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fc1"></span>6FC1</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the state pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fc2"></span>6FC2</td>
+<td class="instruction">LD HL,$6613</td>
+<td class="comment-1" rowspan="4">Load the front position from *<a href="660F.html#6613">ChaseCar_First_FrontPosition</a> into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fc5"></span>6FC5</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fc6"></span>6FC6</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fc7"></span>6FC7</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fc8"></span>6FC8</td>
+<td class="instruction">CALL <a href="72D9.html">Draw_WarningTriangle</a></td>
+<td class="comment-1" rowspan="1">Call <a href="72D9.html">Draw_WarningTriangle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fcb"></span>6FCB</td>
+<td class="instruction">LD HL,$6615</td>
+<td class="comment-1" rowspan="4">Load the rear position from *<a href="660F.html#6615">ChaseCar_First_RearPosition</a> into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fce"></span>6FCE</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fcf"></span>6FCF</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fd0"></span>6FD0</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fd1"></span>6FD1</td>
+<td class="instruction">CALL <a href="72D9.html">Draw_WarningTriangle</a></td>
+<td class="comment-1" rowspan="1">Call <a href="72D9.html">Draw_WarningTriangle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fd4"></span>6FD4</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the state pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fd5"></span>6FD5</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="2">No operation.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fd6"></span>6FD6</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Wrecks_SecondCar</td>
+<td class="address-2"><span id="6fd7"></span>6FD7</td>
+<td class="instruction">LD HL,$65F6</td>
+<td class="comment-1" rowspan="4">Jump to <a href="6FB9.html#6ff5">Draw_Wrecks_ThirdCar</a> unless the second chase car is wrecked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fda"></span>6FDA</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fdb"></span>6FDB</td>
+<td class="instruction">CP $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fdd"></span>6FDD</td>
+<td class="instruction">JR NZ,<a href="6FB9.html#6ff5">Draw_Wrecks_ThirdCar</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fdf"></span>6FDF</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the state pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fe0"></span>6FE0</td>
+<td class="instruction">LD HL,$6617</td>
+<td class="comment-1" rowspan="4">Load the front position from *<a href="660F.html#6617">ChaseCar_Second_FrontPosition</a> into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fe3"></span>6FE3</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fe4"></span>6FE4</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fe5"></span>6FE5</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fe6"></span>6FE6</td>
+<td class="instruction">CALL <a href="72D9.html">Draw_WarningTriangle</a></td>
+<td class="comment-1" rowspan="1">Call <a href="72D9.html">Draw_WarningTriangle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fe9"></span>6FE9</td>
+<td class="instruction">LD HL,$6619</td>
+<td class="comment-1" rowspan="4">Load the rear position from *<a href="660F.html#6619">ChaseCar_Second_RearPosition</a> into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fec"></span>6FEC</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fed"></span>6FED</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fee"></span>6FEE</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fef"></span>6FEF</td>
+<td class="instruction">CALL <a href="72D9.html">Draw_WarningTriangle</a></td>
+<td class="comment-1" rowspan="1">Call <a href="72D9.html">Draw_WarningTriangle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ff2"></span>6FF2</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the state pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ff3"></span>6FF3</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="2">No operation.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ff4"></span>6FF4</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Wrecks_ThirdCar</td>
+<td class="address-2"><span id="6ff5"></span>6FF5</td>
+<td class="instruction">LD HL,$65F7</td>
+<td class="comment-1" rowspan="4">Jump to <a href="6FB9.html#7013">Draw_Wrecks_FourthCar</a> unless the third chase car is wrecked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ff8"></span>6FF8</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ff9"></span>6FF9</td>
+<td class="instruction">CP $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ffb"></span>6FFB</td>
+<td class="instruction">JR NZ,<a href="6FB9.html#7013">Draw_Wrecks_FourthCar</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ffd"></span>6FFD</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the state pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ffe"></span>6FFE</td>
+<td class="instruction">LD HL,$661B</td>
+<td class="comment-1" rowspan="4">Load the front position from *<a href="660F.html#661b">ChaseCar_Third_FrontPosition</a> into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7001"></span>7001</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7002"></span>7002</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7003"></span>7003</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7004"></span>7004</td>
+<td class="instruction">CALL <a href="72D9.html">Draw_WarningTriangle</a></td>
+<td class="comment-1" rowspan="1">Call <a href="72D9.html">Draw_WarningTriangle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7007"></span>7007</td>
+<td class="instruction">LD HL,$661D</td>
+<td class="comment-1" rowspan="4">Load the rear position from *<a href="660F.html#661d">ChaseCar_Third_RearPosition</a> into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="700a"></span>700A</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="700b"></span>700B</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="700c"></span>700C</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="700d"></span>700D</td>
+<td class="instruction">CALL <a href="72D9.html">Draw_WarningTriangle</a></td>
+<td class="comment-1" rowspan="1">Call <a href="72D9.html">Draw_WarningTriangle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7010"></span>7010</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the state pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7011"></span>7011</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="2">No operation.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7012"></span>7012</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Wrecks_FourthCar</td>
+<td class="address-2"><span id="7013"></span>7013</td>
+<td class="instruction">LD HL,$65F8</td>
+<td class="comment-1" rowspan="4">Jump to <a href="6FB9.html#7031">Draw_Wrecks_FifthCar</a> unless the fourth chase car is wrecked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7016"></span>7016</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7017"></span>7017</td>
+<td class="instruction">CP $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7019"></span>7019</td>
+<td class="instruction">JR NZ,<a href="6FB9.html#7031">Draw_Wrecks_FifthCar</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="701b"></span>701B</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the state pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="701c"></span>701C</td>
+<td class="instruction">LD HL,$661F</td>
+<td class="comment-1" rowspan="4">Load the front position from *<a href="660F.html#661f">ChaseCar_Fourth_FrontPosition</a> into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="701f"></span>701F</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7020"></span>7020</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7021"></span>7021</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7022"></span>7022</td>
+<td class="instruction">CALL <a href="72D9.html">Draw_WarningTriangle</a></td>
+<td class="comment-1" rowspan="1">Call <a href="72D9.html">Draw_WarningTriangle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7025"></span>7025</td>
+<td class="instruction">LD HL,$6621</td>
+<td class="comment-1" rowspan="4">Load the rear position from *<a href="660F.html#6621">ChaseCar_Fourth_RearPosition</a> into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7028"></span>7028</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7029"></span>7029</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="702a"></span>702A</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="702b"></span>702B</td>
+<td class="instruction">CALL <a href="72D9.html">Draw_WarningTriangle</a></td>
+<td class="comment-1" rowspan="1">Call <a href="72D9.html">Draw_WarningTriangle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="702e"></span>702E</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the state pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="702f"></span>702F</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="2">No operation.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7030"></span>7030</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Wrecks_FifthCar</td>
+<td class="address-2"><span id="7031"></span>7031</td>
+<td class="instruction">LD HL,$65F9</td>
+<td class="comment-1" rowspan="4">Jump to <a href="6FB9.html#704f">Draw_Wrecks_Finish</a> unless the fifth chase car is wrecked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7034"></span>7034</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7035"></span>7035</td>
+<td class="instruction">CP $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7037"></span>7037</td>
+<td class="instruction">JR NZ,<a href="6FB9.html#704f">Draw_Wrecks_Finish</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7039"></span>7039</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the state pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="703a"></span>703A</td>
+<td class="instruction">LD HL,$6623</td>
+<td class="comment-1" rowspan="4">Load the front position from *<a href="660F.html#6623">ChaseCar_Fifth_FrontPosition</a> into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="703d"></span>703D</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="703e"></span>703E</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="703f"></span>703F</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7040"></span>7040</td>
+<td class="instruction">CALL <a href="72D9.html">Draw_WarningTriangle</a></td>
+<td class="comment-1" rowspan="1">Call <a href="72D9.html">Draw_WarningTriangle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7043"></span>7043</td>
+<td class="instruction">LD HL,$6625</td>
+<td class="comment-1" rowspan="4">Load the rear position from *<a href="660F.html#6625">ChaseCar_Fifth_RearPosition</a> into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7046"></span>7046</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7047"></span>7047</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7048"></span>7048</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7049"></span>7049</td>
+<td class="instruction">CALL <a href="72D9.html">Draw_WarningTriangle</a></td>
+<td class="comment-1" rowspan="1">Call <a href="72D9.html">Draw_WarningTriangle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="704c"></span>704C</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the state pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="704d"></span>704D</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="2">No operation.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="704e"></span>704E</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Wrecks_Finish</td>
+<td class="address-2"><span id="704f"></span>704F</td>
+<td class="instruction">JP <a href="6DDE.html">Redraw_Cars</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6DDE.html">Redraw_Cars</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7052"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="6DDE.html">Redraw_Cars</a>.
+</div>
+<div class="paragraph">
+The cars have all been redrawn, and <a href="6DDE.html#6e45">Redraw_Cars_Finish</a> jumps here to finish off the turn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Finish_Turn</td>
+<td class="address-2"><span id="7052"></span>7052</td>
+<td class="instruction">JP <a href="7093.html">Check_MazeEnd</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="7093.html">Check_MazeEnd</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="6EBF.html">6EBF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6fb9">Map</a></td>
+<td class="next">
+Next: <a href="7055.html">7055</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../dec/asm/28601.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Data at 7D27</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Data at 7D27. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Data at 7D27" />
+<meta property="og:description" content="Run Baby Run: Data at 7D27. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7D27.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7D27.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Data at 7D27",
+"name": "Run Baby Run: Data at 7D27",
+"description": "Run Baby Run: Data at 7D27. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7D27.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 7D27"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7D27.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7C9C.html">7C9C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7d27">Map</a></td>
+<td class="next">
+Next: <a href="7D49.html">7D49</a>
+</td>
+</tr>
+</table>
+<div class="description">7D27: Maze Name: Royal Albert Dock</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The name which is shown on the walls of Royal Albert Dock. Each character is the address of its picture in the <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/3D00.html">character set</a>, with the high byte first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MazeName_RoyalAlbertDock</td>
+<td class="address-1"><span id="7d27"></span>7D27</td>
+<td class="instruction">DEFB $3E,$90</td>
+<td class="comment-1" rowspan="1">"&#82;"</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7d29"></span>7D29</td>
+<td class="instruction">DEFB $3E,$78</td>
+<td class="comment-1" rowspan="1">"&#79;"</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7d2b"></span>7D2B</td>
+<td class="instruction">DEFB $3E,$C8</td>
+<td class="comment-1" rowspan="1">"&#89;"</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7d2d"></span>7D2D</td>
+<td class="instruction">DEFB $3E,$08</td>
+<td class="comment-1" rowspan="1">"&#65;"</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7d2f"></span>7D2F</td>
+<td class="instruction">DEFB $3E,$60</td>
+<td class="comment-1" rowspan="1">"&#76;"</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7d31"></span>7D31</td>
+<td class="instruction">DEFB $3D,$00</td>
+<td class="comment-1" rowspan="1">"&#32;"</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7d33"></span>7D33</td>
+<td class="instruction">DEFB $3E,$08</td>
+<td class="comment-1" rowspan="1">"&#65;"</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7d35"></span>7D35</td>
+<td class="instruction">DEFB $3E,$60</td>
+<td class="comment-1" rowspan="1">"&#76;"</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7d37"></span>7D37</td>
+<td class="instruction">DEFB $3E,$10</td>
+<td class="comment-1" rowspan="1">"&#66;"</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7d39"></span>7D39</td>
+<td class="instruction">DEFB $3E,$28</td>
+<td class="comment-1" rowspan="1">"&#69;"</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7d3b"></span>7D3B</td>
+<td class="instruction">DEFB $3E,$90</td>
+<td class="comment-1" rowspan="1">"&#82;"</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7d3d"></span>7D3D</td>
+<td class="instruction">DEFB $3E,$A0</td>
+<td class="comment-1" rowspan="1">"&#84;"</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7d3f"></span>7D3F</td>
+<td class="instruction">DEFB $3D,$00</td>
+<td class="comment-1" rowspan="1">"&#32;"</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7d41"></span>7D41</td>
+<td class="instruction">DEFB $3E,$20</td>
+<td class="comment-1" rowspan="1">"&#68;"</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7d43"></span>7D43</td>
+<td class="instruction">DEFB $3E,$78</td>
+<td class="comment-1" rowspan="1">"&#79;"</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7d45"></span>7D45</td>
+<td class="instruction">DEFB $3E,$18</td>
+<td class="comment-1" rowspan="1">"&#67;"</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7d47"></span>7D47</td>
+<td class="instruction">DEFB $3E,$58</td>
+<td class="comment-1" rowspan="1">"&#75;"</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7C9C.html">7C9C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7d27">Map</a></td>
+<td class="next">
+Next: <a href="7D49.html">7D49</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../dec/asm/32039.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

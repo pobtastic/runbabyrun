@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Routine at 29151</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Routine at 29151. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Routine at 29151" />
+<meta property="og:description" content="Run Baby Run: Routine at 29151. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/29151.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/29151.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Routine at 29151",
+"name": "Run Baby Run: Routine at 29151",
+"description": "Run Baby Run: Routine at 29151. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/29151.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 29151"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/29151.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="29143.html">29143</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#29151">Map</a></td>
+<td class="next">
+Next: <a href="29201.html">29201</a>
+</td>
+</tr>
+</table>
+<div class="description">29151: Score Wrecks</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="28301.html">Check_PlayerCollision</a>.
+</div>
+<div class="paragraph">
+Adds up the points for the wrecked chase cars when the player crashes. Only the first four chase cars are counted. This isn't used when the player gets home or is shot, so the wrecks are worth nothing then.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Score_Wrecks</td>
+<td class="address-2"><span id="29151"></span>29151</td>
+<td class="instruction">LD HL,26101</td>
+<td class="comment-1" rowspan="4">Jump to <a href="29151.html#29164">Score_Wrecks_SecondCar</a> unless *<a href="26101.html">ChaseCar_First_State</a> shows that the first chase car is wrecked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29154"></span>29154</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29155"></span>29155</td>
+<td class="instruction">CP 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29157"></span>29157</td>
+<td class="instruction">JR NZ,<a href="29151.html#29164">Score_Wrecks_SecondCar</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29159"></span>29159</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the state pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29160"></span>29160</td>
+<td class="instruction">CALL <a href="29101.html">Add_WreckScore</a></td>
+<td class="comment-1" rowspan="1">Call <a href="29101.html">Add_WreckScore</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29163"></span>29163</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the state pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label">Score_Wrecks_SecondCar</td>
+<td class="address-2"><span id="29164"></span>29164</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Jump to <a href="29151.html#29175">Score_Wrecks_ThirdCar</a> unless *<a href="26101.html#26102">ChaseCar_Second_State</a> shows that the second chase car is wrecked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29165"></span>29165</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29166"></span>29166</td>
+<td class="instruction">CP 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29168"></span>29168</td>
+<td class="instruction">JR NZ,<a href="29151.html#29175">Score_Wrecks_ThirdCar</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29170"></span>29170</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the state pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29171"></span>29171</td>
+<td class="instruction">CALL <a href="29101.html">Add_WreckScore</a></td>
+<td class="comment-1" rowspan="1">Call <a href="29101.html">Add_WreckScore</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29174"></span>29174</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the state pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label">Score_Wrecks_ThirdCar</td>
+<td class="address-2"><span id="29175"></span>29175</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Jump to <a href="29151.html#29186">Score_Wrecks_FourthCar</a> unless *<a href="26101.html#26103">ChaseCar_Third_State</a> shows that the third chase car is wrecked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29176"></span>29176</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29177"></span>29177</td>
+<td class="instruction">CP 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29179"></span>29179</td>
+<td class="instruction">JR NZ,<a href="29151.html#29186">Score_Wrecks_FourthCar</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29181"></span>29181</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the state pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29182"></span>29182</td>
+<td class="instruction">CALL <a href="29101.html">Add_WreckScore</a></td>
+<td class="comment-1" rowspan="1">Call <a href="29101.html">Add_WreckScore</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29185"></span>29185</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the state pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label">Score_Wrecks_FourthCar</td>
+<td class="address-2"><span id="29186"></span>29186</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Jump to <a href="29151.html#29197">Score_Wrecks_Finish</a> unless *<a href="26101.html#26104">ChaseCar_Fourth_State</a> shows that the fourth chase car is wrecked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29187"></span>29187</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29188"></span>29188</td>
+<td class="instruction">CP 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29190"></span>29190</td>
+<td class="instruction">JR NZ,<a href="29151.html#29197">Score_Wrecks_Finish</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29192"></span>29192</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the state pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29193"></span>29193</td>
+<td class="instruction">CALL <a href="29101.html">Add_WreckScore</a></td>
+<td class="comment-1" rowspan="1">Call <a href="29101.html">Add_WreckScore</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29196"></span>29196</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the state pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label">Score_Wrecks_Finish</td>
+<td class="address-2"><span id="29197"></span>29197</td>
+<td class="instruction">CALL <a href="29125.html">Count_Crash</a></td>
+<td class="comment-1" rowspan="1">Call <a href="29125.html">Count_Crash</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29200"></span>29200</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="29143.html">29143</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#29151">Map</a></td>
+<td class="next">
+Next: <a href="29201.html">29201</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../../asm/71DF.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

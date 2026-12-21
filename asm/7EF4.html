@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Routine at 7EF4</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Routine at 7EF4. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Routine at 7EF4" />
+<meta property="og:description" content="Run Baby Run: Routine at 7EF4. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7EF4.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7EF4.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Routine at 7EF4",
+"name": "Run Baby Run: Routine at 7EF4",
+"description": "Run Baby Run: Routine at 7EF4. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7EF4.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 7EF4"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7EF4.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7EED.html">7EED</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7ef4">Map</a></td>
+<td class="next">
+Next: <a href="7F1D.html">7F1D</a>
+</td>
+</tr>
+</table>
+<div class="description">7EF4: Draw Maze Colours</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="79E0.html">Prepare_BoltonGasWorks</a>, <a href="7A1C.html">Prepare_HuddersfieldFoundry</a>, <a href="7A58.html">Prepare_RoyalAlbertDock</a>, <a href="7A94.html">Prepare_GranthamScrapYard</a> and <a href="7AD0.html">Prepare_OxfordBrewery</a>.
+</div>
+<div class="paragraph">
+Reads the layout of a maze, and sets the colour of every cell in the top 16 rows. The map address and both of the colours are changed for each maze.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_MazeColours</td>
+<td class="address-2"><span id="7ef4"></span>7EF4</td>
+<td class="instruction">LD BC,$5800</td>
+<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at 5800 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_MazeColours_MapAddress</td>
+<td class="address-1"><span id="7ef7"></span>7EF7</td>
+<td class="instruction">LD HL,$7B0C</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the layout of the maze.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7efa"></span>
+<div class="comments">
+<div class="paragraph">
+Draw a run of wall.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_MazeColours_Loop</td>
+<td class="address-2"><span id="7efa"></span>7EFA</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the number of cells in this run of wall.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7efb"></span>7EFB</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the map pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_MazeColours_Wall_Loop</td>
+<td class="address-2"><span id="7efc"></span>7EFC</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Copy the attribute address to <span class="register">HL</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7efd"></span>7EFD</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_MazeColours_WallColour</td>
+<td class="address-1"><span id="7efe"></span>7EFE</td>
+<td class="instruction">LD D,$3B</td>
+<td class="comment-1" rowspan="2">Write the wall colour to the cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7f00"></span>7F00</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7f01"></span>7F01</td>
+<td class="instruction">INC BC</td>
+<td class="comment-1" rowspan="1">Move on to the next cell.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7f02"></span>
+<div class="comments">
+<div class="paragraph">
+Every maze ends with a run of wall, so this is the only place that looks for the end. The map pointer is still on the stack here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7f02"></span>7F02</td>
+<td class="instruction">LD HL,$5AC0</td>
+<td class="comment-1" rowspan="3">Jump to <a href="7EEA.html">Finish_MazeColours</a> if this is the end of the maze.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7f05"></span>7F05</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7f07"></span>7F07</td>
+<td class="instruction">JR Z,<a href="7EEA.html">Finish_MazeColours</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7f09"></span>7F09</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the cell counter by one, and jump back to <a href="7EF4.html#7efc">Draw_MazeColours_Wall_Loop</a> until this run is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7f0a"></span>7F0A</td>
+<td class="instruction">JR NZ,<a href="7EF4.html#7efc">Draw_MazeColours_Wall_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7f0c"></span>7F0C</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the map pointer from the stack, and move on to the next count.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7f0d"></span>7F0D</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7f0e"></span>
+<div class="comments">
+<div class="paragraph">
+Draw a run of road.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7f0e"></span>7F0E</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the number of cells in this run of road.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7f0f"></span>7F0F</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the map pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_MazeColours_Road_Loop</td>
+<td class="address-2"><span id="7f10"></span>7F10</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Copy the attribute address to <span class="register">HL</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7f11"></span>7F11</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_MazeColours_RoadColour</td>
+<td class="address-1"><span id="7f12"></span>7F12</td>
+<td class="instruction">LD D,$05</td>
+<td class="comment-1" rowspan="2">Write the road colour to the cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7f14"></span>7F14</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7f15"></span>7F15</td>
+<td class="instruction">INC BC</td>
+<td class="comment-1" rowspan="1">Move on to the next cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7f16"></span>7F16</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the cell counter by one, and jump back to <a href="7EF4.html#7f10">Draw_MazeColours_Road_Loop</a> until this run is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7f17"></span>7F17</td>
+<td class="instruction">JR NZ,<a href="7EF4.html#7f10">Draw_MazeColours_Road_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7f19"></span>7F19</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the map pointer from the stack, and move on to the next count.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7f1a"></span>7F1A</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7f1b"></span>7F1B</td>
+<td class="instruction">JR <a href="7EF4.html#7efa">Draw_MazeColours_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="7EF4.html#7efa">Draw_MazeColours_Loop</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7EED.html">7EED</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7ef4">Map</a></td>
+<td class="next">
+Next: <a href="7F1D.html">7F1D</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../dec/asm/32500.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Routine at 6EBF</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Routine at 6EBF. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Routine at 6EBF" />
+<meta property="og:description" content="Run Baby Run: Routine at 6EBF. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6EBF.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6EBF.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Routine at 6EBF",
+"name": "Run Baby Run: Routine at 6EBF",
+"description": "Run Baby Run: Routine at 6EBF. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6EBF.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 6EBF"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6EBF.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="6E8D.html">6E8D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6ebf">Map</a></td>
+<td class="next">
+Next: <a href="6FB9.html">6FB9</a>
+</td>
+</tr>
+</table>
+<div class="description">6EBF: Check Chase Car Collisions</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Compares both halves of the first five chase cars with the cars after them in the list at <a href="660F.html">Player_FrontPosition</a>. When two cars collide, only the earlier one is wrecked.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6ebf"></span>
+<div class="comments">
+<div class="paragraph">
+Check the first chase car.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions</td>
+<td class="address-2"><span id="6ebf"></span>6EBF</td>
+<td class="instruction">LD HL,$6613</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the position of this car, at <a href="660F.html#6613">ChaseCar_First_FrontPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ec2"></span>6EC2</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1">Set a counter for 02 halves of the car.</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_First_Loop</td>
+<td class="address-2"><span id="6ec4"></span>6EC4</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the half counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ec5"></span>6EC5</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="3">Load this position into <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ec6"></span>6EC6</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ec7"></span>6EC7</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ec8"></span>6EC8</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the list pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ec9"></span>6EC9</td>
+<td class="instruction">LD A,$0D</td>
+<td class="comment-1" rowspan="1">Set a counter for 0D other positions.</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_First_Compare_Loop</td>
+<td class="address-2"><span id="6ecb"></span>6ECB</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Load the next position from the list into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ecc"></span>6ECC</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ecd"></span>6ECD</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ece"></span>6ECE</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ecf"></span>6ECF</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the list pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ed0"></span>6ED0</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="5">Jump to <a href="6EBF.html#6ee7">Check_ChaseCarCollisions_First_Next</a> if the two positions are different.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ed1"></span>6ED1</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ed2"></span>6ED2</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ed3"></span>6ED3</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ed5"></span>6ED5</td>
+<td class="instruction">JR NZ,<a href="6EBF.html#6ee7">Check_ChaseCarCollisions_First_Next</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6ed7"></span>
+<div class="comments">
+<div class="paragraph">
+This car has hit another one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ed7"></span>6ED7</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="3">Discard the two list pointers and the half counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ed8"></span>6ED8</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ed9"></span>6ED9</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6eda"></span>6EDA</td>
+<td class="instruction">LD HL,$65F5</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the state of this car, at <a href="65F5.html">ChaseCar_First_State</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6edd"></span>6EDD</td>
+<td class="instruction">CALL <a href="7275.html">Wreck_ChaseCar</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7275.html">Wreck_ChaseCar</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ee0"></span>6EE0</td>
+<td class="instruction">JR <a href="6EBF.html#6eef">Check_ChaseCarCollisions_First_Finish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6EBF.html#6eef">Check_ChaseCarCollisions_First_Finish</a>, which carries on because the zero flag is always set.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6ee2"></span>
+<div class="comments">
+<div class="paragraph">
+These bytes are never used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ee2"></span>6EE2</td>
+<td class="instruction">DEFS $05</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6ee7"></span>
+<div class="comments">
+<div class="paragraph">
+There's no collision here, so try the next position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_First_Next</td>
+<td class="address-2"><span id="6ee7"></span>6EE7</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the list pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ee8"></span>6EE8</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the position counter by one, and jump back to <a href="6EBF.html#6ecb">Check_ChaseCarCollisions_First_Compare_Loop</a> until they've all been compared.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ee9"></span>6EE9</td>
+<td class="instruction">JR NZ,<a href="6EBF.html#6ecb">Check_ChaseCarCollisions_First_Compare_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6eeb"></span>6EEB</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the pointer to this half of the car from the stack, and move on to the other half.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6eec"></span>6EEC</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6eed"></span>6EED</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the half counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6eee"></span>6EEE</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Decrease the half counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_First_Finish</td>
+<td class="address-2"><span id="6eef"></span>6EEF</td>
+<td class="instruction">JR NZ,<a href="6EBF.html#6ec4">Check_ChaseCarCollisions_First_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="6EBF.html#6ec4">Check_ChaseCarCollisions_First_Loop</a> until both halves have been checked.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6ef1"></span>
+<div class="comments">
+<div class="paragraph">
+Check the second chase car.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_Second</td>
+<td class="address-1"><span id="6ef1"></span>6EF1</td>
+<td class="instruction">LD HL,$6617</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the position of this car, at <a href="660F.html#6617">ChaseCar_Second_FrontPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ef4"></span>6EF4</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1">Set a counter for 02 halves of the car.</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_Second_Loop</td>
+<td class="address-2"><span id="6ef6"></span>6EF6</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the half counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ef7"></span>6EF7</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="3">Load this position into <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ef8"></span>6EF8</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ef9"></span>6EF9</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6efa"></span>6EFA</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the list pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6efb"></span>6EFB</td>
+<td class="instruction">LD A,$0B</td>
+<td class="comment-1" rowspan="1">Set a counter for 0B other positions.</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_Second_Compare_Loop</td>
+<td class="address-2"><span id="6efd"></span>6EFD</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Load the next position from the list into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6efe"></span>6EFE</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6eff"></span>6EFF</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f00"></span>6F00</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f01"></span>6F01</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the list pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f02"></span>6F02</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="5">Jump to <a href="6EBF.html#6f19">Check_ChaseCarCollisions_Second_Next</a> if the two positions are different.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f03"></span>6F03</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f04"></span>6F04</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f05"></span>6F05</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f07"></span>6F07</td>
+<td class="instruction">JR NZ,<a href="6EBF.html#6f19">Check_ChaseCarCollisions_Second_Next</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6f09"></span>
+<div class="comments">
+<div class="paragraph">
+This car has hit another one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f09"></span>6F09</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="3">Discard the two list pointers and the half counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f0a"></span>6F0A</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f0b"></span>6F0B</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f0c"></span>6F0C</td>
+<td class="instruction">LD HL,$65F6</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the state of this car, at <a href="65F5.html#65f6">ChaseCar_Second_State</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f0f"></span>6F0F</td>
+<td class="instruction">CALL <a href="7275.html">Wreck_ChaseCar</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7275.html">Wreck_ChaseCar</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f12"></span>6F12</td>
+<td class="instruction">JR <a href="6EBF.html#6f21">Check_ChaseCarCollisions_Second_Finish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6EBF.html#6f21">Check_ChaseCarCollisions_Second_Finish</a>, which carries on because the zero flag is always set.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6f14"></span>
+<div class="comments">
+<div class="paragraph">
+These bytes are never used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f14"></span>6F14</td>
+<td class="instruction">DEFS $05</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6f19"></span>
+<div class="comments">
+<div class="paragraph">
+There's no collision here, so try the next position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_Second_Next</td>
+<td class="address-2"><span id="6f19"></span>6F19</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the list pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f1a"></span>6F1A</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the position counter by one, and jump back to <a href="6EBF.html#6efd">Check_ChaseCarCollisions_Second_Compare_Loop</a> until they've all been compared.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f1b"></span>6F1B</td>
+<td class="instruction">JR NZ,<a href="6EBF.html#6efd">Check_ChaseCarCollisions_Second_Compare_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f1d"></span>6F1D</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the pointer to this half of the car from the stack, and move on to the other half.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f1e"></span>6F1E</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f1f"></span>6F1F</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the half counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f20"></span>6F20</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Decrease the half counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_Second_Finish</td>
+<td class="address-2"><span id="6f21"></span>6F21</td>
+<td class="instruction">JR NZ,<a href="6EBF.html#6ef6">Check_ChaseCarCollisions_Second_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="6EBF.html#6ef6">Check_ChaseCarCollisions_Second_Loop</a> until both halves have been checked.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6f23"></span>
+<div class="comments">
+<div class="paragraph">
+Check the third chase car.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_Third</td>
+<td class="address-1"><span id="6f23"></span>6F23</td>
+<td class="instruction">LD HL,$661B</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the position of this car, at <a href="660F.html#661b">ChaseCar_Third_FrontPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f26"></span>6F26</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1">Set a counter for 02 halves of the car.</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_Third_Loop</td>
+<td class="address-2"><span id="6f28"></span>6F28</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the half counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f29"></span>6F29</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="3">Load this position into <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f2a"></span>6F2A</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f2b"></span>6F2B</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f2c"></span>6F2C</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the list pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f2d"></span>6F2D</td>
+<td class="instruction">LD A,$09</td>
+<td class="comment-1" rowspan="1">Set a counter for 09 other positions.</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_Third_Compare_Loop</td>
+<td class="address-2"><span id="6f2f"></span>6F2F</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Load the next position from the list into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f30"></span>6F30</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f31"></span>6F31</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f32"></span>6F32</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f33"></span>6F33</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the list pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f34"></span>6F34</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="5">Jump to <a href="6EBF.html#6f4b">Check_ChaseCarCollisions_Third_Next</a> if the two positions are different.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f35"></span>6F35</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f36"></span>6F36</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f37"></span>6F37</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f39"></span>6F39</td>
+<td class="instruction">JR NZ,<a href="6EBF.html#6f4b">Check_ChaseCarCollisions_Third_Next</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6f3b"></span>
+<div class="comments">
+<div class="paragraph">
+This car has hit another one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f3b"></span>6F3B</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="3">Discard the two list pointers and the half counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f3c"></span>6F3C</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f3d"></span>6F3D</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f3e"></span>6F3E</td>
+<td class="instruction">LD HL,$65F7</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the state of this car, at <a href="65F5.html#65f7">ChaseCar_Third_State</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f41"></span>6F41</td>
+<td class="instruction">CALL <a href="7275.html">Wreck_ChaseCar</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7275.html">Wreck_ChaseCar</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f44"></span>6F44</td>
+<td class="instruction">JR <a href="6EBF.html#6f53">Check_ChaseCarCollisions_Third_Finish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6EBF.html#6f53">Check_ChaseCarCollisions_Third_Finish</a>, which carries on because the zero flag is always set.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6f46"></span>
+<div class="comments">
+<div class="paragraph">
+These bytes are never used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f46"></span>6F46</td>
+<td class="instruction">DEFS $05</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6f4b"></span>
+<div class="comments">
+<div class="paragraph">
+There's no collision here, so try the next position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_Third_Next</td>
+<td class="address-2"><span id="6f4b"></span>6F4B</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the list pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f4c"></span>6F4C</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the position counter by one, and jump back to <a href="6EBF.html#6f2f">Check_ChaseCarCollisions_Third_Compare_Loop</a> until they've all been compared.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f4d"></span>6F4D</td>
+<td class="instruction">JR NZ,<a href="6EBF.html#6f2f">Check_ChaseCarCollisions_Third_Compare_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f4f"></span>6F4F</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the pointer to this half of the car from the stack, and move on to the other half.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f50"></span>6F50</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f51"></span>6F51</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the half counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f52"></span>6F52</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Decrease the half counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_Third_Finish</td>
+<td class="address-2"><span id="6f53"></span>6F53</td>
+<td class="instruction">JR NZ,<a href="6EBF.html#6f28">Check_ChaseCarCollisions_Third_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="6EBF.html#6f28">Check_ChaseCarCollisions_Third_Loop</a> until both halves have been checked.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6f55"></span>
+<div class="comments">
+<div class="paragraph">
+Check the fourth chase car.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_Fourth</td>
+<td class="address-1"><span id="6f55"></span>6F55</td>
+<td class="instruction">LD HL,$661F</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the position of this car, at <a href="660F.html#661f">ChaseCar_Fourth_FrontPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f58"></span>6F58</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1">Set a counter for 02 halves of the car.</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_Fourth_Loop</td>
+<td class="address-2"><span id="6f5a"></span>6F5A</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the half counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f5b"></span>6F5B</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="3">Load this position into <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f5c"></span>6F5C</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f5d"></span>6F5D</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f5e"></span>6F5E</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the list pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f5f"></span>6F5F</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="1">Set a counter for 07 other positions.</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_Fourth_Compare_Loop</td>
+<td class="address-2"><span id="6f61"></span>6F61</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Load the next position from the list into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f62"></span>6F62</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f63"></span>6F63</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f64"></span>6F64</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f65"></span>6F65</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the list pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f66"></span>6F66</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="5">Jump to <a href="6EBF.html#6f7d">Check_ChaseCarCollisions_Fourth_Next</a> if the two positions are different.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f67"></span>6F67</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f68"></span>6F68</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f69"></span>6F69</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f6b"></span>6F6B</td>
+<td class="instruction">JR NZ,<a href="6EBF.html#6f7d">Check_ChaseCarCollisions_Fourth_Next</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6f6d"></span>
+<div class="comments">
+<div class="paragraph">
+This car has hit another one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f6d"></span>6F6D</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="3">Discard the two list pointers and the half counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f6e"></span>6F6E</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f6f"></span>6F6F</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f70"></span>6F70</td>
+<td class="instruction">LD HL,$65F8</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the state of this car, at <a href="65F5.html#65f8">ChaseCar_Fourth_State</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f73"></span>6F73</td>
+<td class="instruction">CALL <a href="7275.html">Wreck_ChaseCar</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7275.html">Wreck_ChaseCar</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f76"></span>6F76</td>
+<td class="instruction">JR <a href="6EBF.html#6f85">Check_ChaseCarCollisions_Fourth_Finish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6EBF.html#6f85">Check_ChaseCarCollisions_Fourth_Finish</a>, which carries on because the zero flag is always set.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6f78"></span>
+<div class="comments">
+<div class="paragraph">
+These bytes are never used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f78"></span>6F78</td>
+<td class="instruction">DEFS $05</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6f7d"></span>
+<div class="comments">
+<div class="paragraph">
+There's no collision here, so try the next position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_Fourth_Next</td>
+<td class="address-2"><span id="6f7d"></span>6F7D</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the list pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f7e"></span>6F7E</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the position counter by one, and jump back to <a href="6EBF.html#6f61">Check_ChaseCarCollisions_Fourth_Compare_Loop</a> until they've all been compared.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f7f"></span>6F7F</td>
+<td class="instruction">JR NZ,<a href="6EBF.html#6f61">Check_ChaseCarCollisions_Fourth_Compare_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f81"></span>6F81</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the pointer to this half of the car from the stack, and move on to the other half.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f82"></span>6F82</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f83"></span>6F83</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the half counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f84"></span>6F84</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Decrease the half counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_Fourth_Finish</td>
+<td class="address-2"><span id="6f85"></span>6F85</td>
+<td class="instruction">JR NZ,<a href="6EBF.html#6f5a">Check_ChaseCarCollisions_Fourth_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="6EBF.html#6f5a">Check_ChaseCarCollisions_Fourth_Loop</a> until both halves have been checked.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6f87"></span>
+<div class="comments">
+<div class="paragraph">
+Check the fifth chase car.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_Fifth</td>
+<td class="address-1"><span id="6f87"></span>6F87</td>
+<td class="instruction">LD HL,$6623</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the position of this car, at <a href="660F.html#6623">ChaseCar_Fifth_FrontPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f8a"></span>6F8A</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1">Set a counter for 02 halves of the car.</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_Fifth_Loop</td>
+<td class="address-2"><span id="6f8c"></span>6F8C</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the half counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f8d"></span>6F8D</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="3">Load this position into <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f8e"></span>6F8E</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f8f"></span>6F8F</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f90"></span>6F90</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the list pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f91"></span>6F91</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="1">Set a counter for 05 other positions.</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_Fifth_Compare_Loop</td>
+<td class="address-2"><span id="6f93"></span>6F93</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Load the next position from the list into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f94"></span>6F94</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f95"></span>6F95</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f96"></span>6F96</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f97"></span>6F97</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the list pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f98"></span>6F98</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="5">Jump to <a href="6EBF.html#6faf">Check_ChaseCarCollisions_Fifth_Next</a> if the two positions are different.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f99"></span>6F99</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f9a"></span>6F9A</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f9b"></span>6F9B</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f9d"></span>6F9D</td>
+<td class="instruction">JR NZ,<a href="6EBF.html#6faf">Check_ChaseCarCollisions_Fifth_Next</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6f9f"></span>
+<div class="comments">
+<div class="paragraph">
+This car has hit another one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6f9f"></span>6F9F</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="3">Discard the two list pointers and the half counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fa0"></span>6FA0</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fa1"></span>6FA1</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fa2"></span>6FA2</td>
+<td class="instruction">LD HL,$65F9</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the state of this car, at <a href="65F5.html#65f9">ChaseCar_Fifth_State</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fa5"></span>6FA5</td>
+<td class="instruction">CALL <a href="7275.html">Wreck_ChaseCar</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7275.html">Wreck_ChaseCar</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fa8"></span>6FA8</td>
+<td class="instruction">JR <a href="6EBF.html#6fb7">Check_ChaseCarCollisions_Fifth_Finish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6EBF.html#6fb7">Check_ChaseCarCollisions_Fifth_Finish</a>, which carries on because the zero flag is always set.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6faa"></span>
+<div class="comments">
+<div class="paragraph">
+These bytes are never used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6faa"></span>6FAA</td>
+<td class="instruction">DEFS $05</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6faf"></span>
+<div class="comments">
+<div class="paragraph">
+There's no collision here, so try the next position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_Fifth_Next</td>
+<td class="address-2"><span id="6faf"></span>6FAF</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the list pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fb0"></span>6FB0</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the position counter by one, and jump back to <a href="6EBF.html#6f93">Check_ChaseCarCollisions_Fifth_Compare_Loop</a> until they've all been compared.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fb1"></span>6FB1</td>
+<td class="instruction">JR NZ,<a href="6EBF.html#6f93">Check_ChaseCarCollisions_Fifth_Compare_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fb3"></span>6FB3</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the pointer to this half of the car from the stack, and move on to the other half.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fb4"></span>6FB4</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fb5"></span>6FB5</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the half counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6fb6"></span>6FB6</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Decrease the half counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label">Check_ChaseCarCollisions_Fifth_Finish</td>
+<td class="address-2"><span id="6fb7"></span>6FB7</td>
+<td class="instruction">JR NZ,<a href="6EBF.html#6f8c">Check_ChaseCarCollisions_Fifth_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="6EBF.html#6f8c">Check_ChaseCarCollisions_Fifth_Loop</a> until both halves have been checked.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+Continue on to <a href="6FB9.html">Draw_Wrecks</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="6E8D.html">6E8D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6ebf">Map</a></td>
+<td class="next">
+Next: <a href="6FB9.html">6FB9</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../dec/asm/28351.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

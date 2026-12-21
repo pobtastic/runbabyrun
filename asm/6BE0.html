@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Routine at 6BE0</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Routine at 6BE0. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Routine at 6BE0" />
+<meta property="og:description" content="Run Baby Run: Routine at 6BE0. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6BE0.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6BE0.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Routine at 6BE0",
+"name": "Run Baby Run: Routine at 6BE0",
+"description": "Run Baby Run: Routine at 6BE0. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6BE0.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 6BE0"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6BE0.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="6BD1.html">6BD1</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6be0">Map</a></td>
+<td class="next">
+Next: <a href="6CBC.html">6CBC</a>
+</td>
+</tr>
+</table>
+<div class="description">6BE0: Handle Controls</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="7093.html">Check_MazeEnd</a> and <a href="70D8.html">Move_GunCar</a>.
+</div>
+<div class="paragraph">
+The start of each turn. The car never stops by itself, so the only controls are the two turns and the brake. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Key</th>
+<th colspan="1" rowspan="1">Action</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">"n" or "z"</td>
+<td class="centre" colspan="1" rowspan="1">Turn left</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">"m"</td>
+<td class="centre" colspan="1" rowspan="1">Turn right</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">"x"</td>
+<td class="centre" colspan="1" rowspan="1">Brake</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">"q"</td>
+<td class="centre" colspan="1" rowspan="1">Quit</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Controls</td>
+<td class="address-2"><span id="6be0"></span>6BE0</td>
+<td class="instruction">LD HL,$65EC</td>
+<td class="comment-1" rowspan="4">Fetch the number of engine ticks from *<a href="65EC.html">Game_Delay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6be3"></span>6BE3</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6be4"></span>6BE4</td>
+<td class="instruction">DEC BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6be5"></span>6BE5</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6be6"></span>6BE6</td>
+<td class="instruction">CALL <a href="7055.html">Play_EngineSound</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7055.html">Play_EngineSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6be9"></span>6BE9</td>
+<td class="instruction">LD HL,$5C08</td>
+<td class="comment-1" rowspan="2">Fetch the last key press, from *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C08.html">LAST_K</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6bec"></span>6BEC</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6bed"></span>6BED</td>
+<td class="instruction">CP $00</td>
+<td class="comment-1" rowspan="2">Jump to <a href="6CFD.html">Move_Player</a> if nothing has been pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6bef"></span>6BEF</td>
+<td class="instruction">JP Z,<a href="6CFD.html">Move_Player</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6bf2"></span>6BF2</td>
+<td class="instruction">CP $71</td>
+<td class="comment-1" rowspan="2">Jump to <a href="6BE0.html#6bf9">Handle_Controls_TestBrake</a> unless "q" was pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6bf4"></span>6BF4</td>
+<td class="instruction">JR NZ,<a href="6BE0.html#6bf9">Handle_Controls_TestBrake</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6bf6"></span>6BF6</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6bf7"></span>
+<div class="comments">
+<div class="paragraph">
+These two bytes are never used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6bf7"></span>6BF7</td>
+<td class="instruction">DEFB $14,$79</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6bf9"></span>
+<div class="comments">
+<div class="paragraph">
+See whether the player is braking.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Controls_TestBrake</td>
+<td class="address-2"><span id="6bf9"></span>6BF9</td>
+<td class="instruction">CP $78</td>
+<td class="comment-1" rowspan="2">Jump to <a href="6BE0.html#6c08">Handle_Controls_TestLeft</a> unless "x" was pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6bfb"></span>6BFB</td>
+<td class="instruction">JR NZ,<a href="6BE0.html#6c08">Handle_Controls_TestLeft</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6bfd"></span>
+<div class="comments">
+<div class="paragraph">
+The player's car misses a turn, and the others catch up by one move.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6bfd"></span>6BFD</td>
+<td class="instruction">CALL <a href="7531.html">Reduce_CarDistances</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7531.html">Reduce_CarDistances</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c00"></span>6C00</td>
+<td class="instruction">LD HL,$5C08</td>
+<td class="comment-1" rowspan="2">Clear the last key press, in *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C08.html">LAST_K</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c03"></span>6C03</td>
+<td class="instruction">LD (HL),$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c05"></span>6C05</td>
+<td class="instruction">JP <a href="6D2A.html">Move_OtherCars</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6D2A.html">Move_OtherCars</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6c08"></span>
+<div class="comments">
+<div class="paragraph">
+See whether the player is turning left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Controls_TestLeft</td>
+<td class="address-2"><span id="6c08"></span>6C08</td>
+<td class="instruction">CP $6E</td>
+<td class="comment-1" rowspan="2">Jump to <a href="6BE0.html#6c10">Turn_Left</a> if "n" was pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c0a"></span>6C0A</td>
+<td class="instruction">JR Z,<a href="6BE0.html#6c10">Turn_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c0c"></span>6C0C</td>
+<td class="instruction">CP $7A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="6BE0.html#6c64">Handle_Controls_TestRight</a> unless "z" was pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c0e"></span>6C0E</td>
+<td class="instruction">JR NZ,<a href="6BE0.html#6c64">Handle_Controls_TestRight</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6c10"></span>
+<div class="comments">
+<div class="paragraph">
+Look at the cell to the left of the player, depending on which way the car is facing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Left</td>
+<td class="address-2"><span id="6c10"></span>6C10</td>
+<td class="instruction">LD HL,$660F</td>
+<td class="comment-1" rowspan="6">Copy the front position of the player from *<a href="660F.html">Player_FrontPosition</a> to <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c13"></span>6C13</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c14"></span>6C14</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c15"></span>6C15</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c16"></span>6C16</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c17"></span>6C17</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c18"></span>6C18</td>
+<td class="instruction">CALL <a href="7563.html">Convert_ToAttributeAddress</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7563.html">Convert_ToAttributeAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c1b"></span>6C1B</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the attribute address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c1c"></span>6C1C</td>
+<td class="instruction">LD HL,$6591</td>
+<td class="comment-1" rowspan="2">Fetch the direction from *<a href="6591.html">Player_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c1f"></span>6C1F</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c20"></span>6C20</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="2">Jump to <a href="6BE0.html#6c28">Turn_Left_TestRight</a> unless the car is facing up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c22"></span>6C22</td>
+<td class="instruction">JR NZ,<a href="6BE0.html#6c28">Turn_Left_TestRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c24"></span>6C24</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the attribute address from the stack, and move left by one cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c25"></span>6C25</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c26"></span>6C26</td>
+<td class="instruction">JR <a href="6BE0.html#6c42">Turn_Left_TestWall</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6BE0.html#6c42">Turn_Left_TestWall</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6c28"></span>
+<div class="comments">
+<div class="paragraph">
+The car isn't facing up, so try the next direction.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Left_TestRight</td>
+<td class="address-2"><span id="6c28"></span>6C28</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="2">Jump to <a href="6BE0.html#6c35">Turn_Left_TestDown</a> unless the car is facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c2a"></span>6C2A</td>
+<td class="instruction">JR NZ,<a href="6BE0.html#6c35">Turn_Left_TestDown</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c2c"></span>6C2C</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="4">Restore the attribute address from the stack, and move up by one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c2d"></span>6C2D</td>
+<td class="instruction">LD BC,$0020</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c30"></span>6C30</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c31"></span>6C31</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c33"></span>6C33</td>
+<td class="instruction">JR <a href="6BE0.html#6c42">Turn_Left_TestWall</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6BE0.html#6c42">Turn_Left_TestWall</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6c35"></span>
+<div class="comments">
+<div class="paragraph">
+The car isn't facing right either.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Left_TestDown</td>
+<td class="address-2"><span id="6c35"></span>6C35</td>
+<td class="instruction">CP $03</td>
+<td class="comment-1" rowspan="2">Jump to <a href="6BE0.html#6c3d">Turn_Left_FacingLeft</a> unless the car is facing down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c37"></span>6C37</td>
+<td class="instruction">JR NZ,<a href="6BE0.html#6c3d">Turn_Left_FacingLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c39"></span>6C39</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the attribute address from the stack, and move right by one cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c3a"></span>6C3A</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c3b"></span>6C3B</td>
+<td class="instruction">JR <a href="6BE0.html#6c42">Turn_Left_TestWall</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6BE0.html#6c42">Turn_Left_TestWall</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6c3d"></span>
+<div class="comments">
+<div class="paragraph">
+The only direction left is left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Left_FacingLeft</td>
+<td class="address-2"><span id="6c3d"></span>6C3D</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="3">Restore the attribute address from the stack, and move down by one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c3e"></span>6C3E</td>
+<td class="instruction">LD BC,$0020</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c41"></span>6C41</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6c42"></span>
+<div class="comments">
+<div class="paragraph">
+Turning into a wall lets the other cars catch up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Left_TestWall</td>
+<td class="address-2"><span id="6c42"></span>6C42</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="5">Jump to <a href="6BE0.html#6c50">Turn_Left_ChangeDirection</a> if the cell isn't the wall colour in *<a href="65E9.html">Wall_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c43"></span>6C43</td>
+<td class="instruction">LD HL,$65E9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c46"></span>6C46</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c47"></span>6C47</td>
+<td class="instruction">CP C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c48"></span>6C48</td>
+<td class="instruction">JR NZ,<a href="6BE0.html#6c50">Turn_Left_ChangeDirection</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c4a"></span>6C4A</td>
+<td class="instruction">CALL <a href="7531.html">Reduce_CarDistances</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7531.html">Reduce_CarDistances</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c4d"></span>6C4D</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="3">No operation.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c4e"></span>6C4E</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c4f"></span>6C4F</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6c50"></span>
+<div class="comments">
+<div class="paragraph">
+The car turns even if there's a wall in the way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Left_ChangeDirection</td>
+<td class="address-2"><span id="6c50"></span>6C50</td>
+<td class="instruction">LD HL,$6591</td>
+<td class="comment-1" rowspan="2">Decrease *<a href="6591.html">Player_Direction</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c53"></span>6C53</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c54"></span>6C54</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="6BE0.html#6c5c">Turn_Left_ClearKey</a> unless the direction has gone past 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c55"></span>6C55</td>
+<td class="instruction">CP $00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c57"></span>6C57</td>
+<td class="instruction">JR NZ,<a href="6BE0.html#6c5c">Turn_Left_ClearKey</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c59"></span>6C59</td>
+<td class="instruction">LD A,$04</td>
+<td class="comment-1" rowspan="2">Write 04 to *<a href="6591.html">Player_Direction</a>, to go from up to left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c5b"></span>6C5B</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Left_ClearKey</td>
+<td class="address-2"><span id="6c5c"></span>6C5C</td>
+<td class="instruction">LD HL,$5C08</td>
+<td class="comment-1" rowspan="2">Clear the last key press, in *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C08.html">LAST_K</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c5f"></span>6C5F</td>
+<td class="instruction">LD (HL),$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c61"></span>6C61</td>
+<td class="instruction">JP <a href="6CFD.html">Move_Player</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6CFD.html">Move_Player</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6c64"></span>
+<div class="comments">
+<div class="paragraph">
+See whether the player is turning right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Controls_TestRight</td>
+<td class="address-2"><span id="6c64"></span>6C64</td>
+<td class="instruction">CP $6D</td>
+<td class="comment-1" rowspan="2">Jump to <a href="6BE0.html#6cb4">Handle_Controls_ClearKey</a> unless "m" was pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c66"></span>6C66</td>
+<td class="instruction">JR NZ,<a href="6BE0.html#6cb4">Handle_Controls_ClearKey</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6c68"></span>
+<div class="comments">
+<div class="paragraph">
+Look at the cell to the right of the player, depending on which way the car is facing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c68"></span>6C68</td>
+<td class="instruction">LD HL,$660F</td>
+<td class="comment-1" rowspan="6">Copy the front position of the player from *<a href="660F.html">Player_FrontPosition</a> to <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c6b"></span>6C6B</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c6c"></span>6C6C</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c6d"></span>6C6D</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c6e"></span>6C6E</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c6f"></span>6C6F</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c70"></span>6C70</td>
+<td class="instruction">CALL <a href="7563.html">Convert_ToAttributeAddress</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7563.html">Convert_ToAttributeAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c73"></span>6C73</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the attribute address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c74"></span>6C74</td>
+<td class="instruction">LD HL,$6591</td>
+<td class="comment-1" rowspan="2">Fetch the direction from *<a href="6591.html">Player_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c77"></span>6C77</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c78"></span>6C78</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="2">Jump to <a href="6BE0.html#6c80">Turn_Right_TestRight</a> unless the car is facing up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c7a"></span>6C7A</td>
+<td class="instruction">JR NZ,<a href="6BE0.html#6c80">Turn_Right_TestRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c7c"></span>6C7C</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the attribute address from the stack, and move right by one cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c7d"></span>6C7D</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c7e"></span>6C7E</td>
+<td class="instruction">JR <a href="6BE0.html#6c9a">Turn_Right_TestWall</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6BE0.html#6c9a">Turn_Right_TestWall</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6c80"></span>
+<div class="comments">
+<div class="paragraph">
+The car isn't facing up, so try the next direction.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Right_TestRight</td>
+<td class="address-2"><span id="6c80"></span>6C80</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="2">Jump to <a href="6BE0.html#6c8b">Turn_Right_TestDown</a> unless the car is facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c82"></span>6C82</td>
+<td class="instruction">JR NZ,<a href="6BE0.html#6c8b">Turn_Right_TestDown</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c84"></span>6C84</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="3">Restore the attribute address from the stack, and move down by one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c85"></span>6C85</td>
+<td class="instruction">LD BC,$0020</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c88"></span>6C88</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c89"></span>6C89</td>
+<td class="instruction">JR <a href="6BE0.html#6c9a">Turn_Right_TestWall</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6BE0.html#6c9a">Turn_Right_TestWall</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6c8b"></span>
+<div class="comments">
+<div class="paragraph">
+The car isn't facing right either.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Right_TestDown</td>
+<td class="address-2"><span id="6c8b"></span>6C8B</td>
+<td class="instruction">CP $03</td>
+<td class="comment-1" rowspan="2">Jump to <a href="6BE0.html#6c93">Turn_Right_FacingLeft</a> unless the car is facing down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c8d"></span>6C8D</td>
+<td class="instruction">JR NZ,<a href="6BE0.html#6c93">Turn_Right_FacingLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c8f"></span>6C8F</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the attribute address from the stack, and move left by one cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c90"></span>6C90</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c91"></span>6C91</td>
+<td class="instruction">JR <a href="6BE0.html#6c9a">Turn_Right_TestWall</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6BE0.html#6c9a">Turn_Right_TestWall</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6c93"></span>
+<div class="comments">
+<div class="paragraph">
+The only direction left is left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Right_FacingLeft</td>
+<td class="address-2"><span id="6c93"></span>6C93</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="4">Restore the attribute address from the stack, and move up by one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c94"></span>6C94</td>
+<td class="instruction">LD BC,$0020</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c97"></span>6C97</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c98"></span>6C98</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6c9a"></span>
+<div class="comments">
+<div class="paragraph">
+Turning into a wall lets the other cars catch up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Right_TestWall</td>
+<td class="address-2"><span id="6c9a"></span>6C9A</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="5">Jump to <a href="6BE0.html#6ca8">Turn_Right_ChangeDirection</a> if the cell isn't the wall colour in *<a href="65E9.html">Wall_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c9b"></span>6C9B</td>
+<td class="instruction">LD HL,$65E9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c9e"></span>6C9E</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6c9f"></span>6C9F</td>
+<td class="instruction">CP C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ca0"></span>6CA0</td>
+<td class="instruction">JR NZ,<a href="6BE0.html#6ca8">Turn_Right_ChangeDirection</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ca2"></span>6CA2</td>
+<td class="instruction">CALL <a href="7531.html">Reduce_CarDistances</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7531.html">Reduce_CarDistances</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ca5"></span>6CA5</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="3">No operation.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ca6"></span>6CA6</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ca7"></span>6CA7</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6ca8"></span>
+<div class="comments">
+<div class="paragraph">
+The car turns even if there's a wall in the way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Turn_Right_ChangeDirection</td>
+<td class="address-2"><span id="6ca8"></span>6CA8</td>
+<td class="instruction">LD HL,$6591</td>
+<td class="comment-1" rowspan="2">Increase *<a href="6591.html">Player_Direction</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6cab"></span>6CAB</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6cac"></span>6CAC</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="6BE0.html#6cb4">Handle_Controls_ClearKey</a> unless the direction has gone past 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6cad"></span>6CAD</td>
+<td class="instruction">CP $05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6caf"></span>6CAF</td>
+<td class="instruction">JR NZ,<a href="6BE0.html#6cb4">Handle_Controls_ClearKey</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6cb1"></span>6CB1</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="6591.html">Player_Direction</a>, to go from left to up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6cb3"></span>6CB3</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6cb4"></span>
+<div class="comments">
+<div class="paragraph">
+Any other key is ignored.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_Controls_ClearKey</td>
+<td class="address-2"><span id="6cb4"></span>6CB4</td>
+<td class="instruction">LD HL,$5C08</td>
+<td class="comment-1" rowspan="2">Clear the last key press, in *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C08.html">LAST_K</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6cb7"></span>6CB7</td>
+<td class="instruction">LD (HL),$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6cb9"></span>6CB9</td>
+<td class="instruction">JP <a href="6CFD.html">Move_Player</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6CFD.html">Move_Player</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="6BD1.html">6BD1</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6be0">Map</a></td>
+<td class="next">
+Next: <a href="6CBC.html">6CBC</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../dec/asm/27616.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

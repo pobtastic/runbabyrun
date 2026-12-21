@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Routine at 7093</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Routine at 7093. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Routine at 7093" />
+<meta property="og:description" content="Run Baby Run: Routine at 7093. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7093.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7093.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Routine at 7093",
+"name": "Run Baby Run: Routine at 7093",
+"description": "Run Baby Run: Routine at 7093. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7093.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 7093"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7093.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="707E.html">707E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7093">Map</a></td>
+<td class="next">
+Next: <a href="70D8.html">70D8</a>
+</td>
+</tr>
+</table>
+<div class="description">7093: Check Maze End</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="6FB9.html">Draw_Wrecks</a>.
+</div>
+<div class="paragraph">
+The player finishes a maze by going back to the bottom two rows, after staying out for more than C8 turns. There's a bonus of 64 points for doing this.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Check_MazeEnd</td>
+<td class="address-2"><span id="7093"></span>7093</td>
+<td class="instruction">CALL <a href="7211.html">Check_AllWrecked</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7211.html">Check_AllWrecked</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7096"></span>7096</td>
+<td class="instruction">LD HL,$660F</td>
+<td class="comment-1" rowspan="4">Load the front position of the player from *<a href="660F.html">Player_FrontPosition</a> into <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7099"></span>7099</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="709a"></span>709A</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="709b"></span>709B</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="709c"></span>709C</td>
+<td class="instruction">LD HL,$50C0</td>
+<td class="comment-1" rowspan="4">Jump to <a href="7093.html#70cd">Check_MazeEnd_TestGunCar</a> if the player isn't in the bottom two rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="709f"></span>709F</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70a0"></span>70A0</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70a2"></span>70A2</td>
+<td class="instruction">JR NC,<a href="7093.html#70cd">Check_MazeEnd_TestGunCar</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="70a4"></span>
+<div class="comments">
+<div class="paragraph">
+The player is home, so see whether it's too early.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70a4"></span>70A4</td>
+<td class="instruction">LD HL,$65F0</td>
+<td class="comment-1" rowspan="4">Load the turn counter from *<a href="65F0.html">Turn_Counter</a> into <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70a7"></span>70A7</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70a8"></span>70A8</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70a9"></span>70A9</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70aa"></span>70AA</td>
+<td class="instruction">LD HL,$00C8</td>
+<td class="comment-1" rowspan="4">Jump to <a href="7093.html#70c6">Check_MazeEnd_TooEarly</a> if there have been C8 turns or fewer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70ad"></span>70AD</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70ae"></span>70AE</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70b0"></span>70B0</td>
+<td class="instruction">JR NC,<a href="7093.html#70c6">Check_MazeEnd_TooEarly</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="70b2"></span>
+<div class="comments">
+<div class="paragraph">
+The maze is complete.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70b2"></span>70B2</td>
+<td class="instruction">LD HL,$65ED</td>
+<td class="comment-1" rowspan="4">Load the score from *<a href="65ED.html">Score</a> into <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70b5"></span>70B5</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70b6"></span>70B6</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70b7"></span>70B7</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70b8"></span>70B8</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the score pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70b9"></span>70B9</td>
+<td class="instruction">LD HL,$0064</td>
+<td class="comment-1" rowspan="4">Add 64 points to the score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70bc"></span>70BC</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70bd"></span>70BD</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70be"></span>70BE</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70bf"></span>70BF</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the score pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70c0"></span>70C0</td>
+<td class="instruction">LD (HL),B</td>
+<td class="comment-1" rowspan="3">Write the new score to *<a href="65ED.html">Score</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70c1"></span>70C1</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70c2"></span>70C2</td>
+<td class="instruction">LD (HL),C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70c3"></span>70C3</td>
+<td class="instruction">JP <a href="7924.html">Start_NextMaze</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="7924.html">Start_NextMaze</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="70c6"></span>
+<div class="comments">
+<div class="paragraph">
+Going home too early counts as a crash.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Check_MazeEnd_TooEarly</td>
+<td class="address-2"><span id="70c6"></span>70C6</td>
+<td class="instruction">LD HL,$65EF</td>
+<td class="comment-1" rowspan="2">Increase *<a href="65EF.html">Crash_Counter</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70c9"></span>70C9</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70ca"></span>70CA</td>
+<td class="instruction">JP <a href="71CD.html">Check_GameOver</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="71CD.html">Check_GameOver</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="70cd"></span>
+<div class="comments">
+<div class="paragraph">
+The player is still out in the maze.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Check_MazeEnd_TestGunCar</td>
+<td class="address-2"><span id="70cd"></span>70CD</td>
+<td class="instruction">LD HL,$65FB</td>
+<td class="comment-1" rowspan="4">Jump to <a href="70D8.html">Move_GunCar</a> if the gun car is firing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70d0"></span>70D0</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70d1"></span>70D1</td>
+<td class="instruction">CP $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70d3"></span>70D3</td>
+<td class="instruction">JR Z,<a href="70D8.html">Move_GunCar</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70d5"></span>70D5</td>
+<td class="instruction">JP <a href="6BE0.html">Handle_Controls</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6BE0.html">Handle_Controls</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+Continue on to <a href="70D8.html">Move_GunCar</a> if the gun car is firing.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="707E.html">707E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7093">Map</a></td>
+<td class="next">
+Next: <a href="70D8.html">70D8</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../dec/asm/28819.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

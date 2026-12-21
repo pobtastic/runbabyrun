@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Routine at 7924</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Routine at 7924. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Routine at 7924" />
+<meta property="og:description" content="Run Baby Run: Routine at 7924. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7924.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7924.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Routine at 7924",
+"name": "Run Baby Run: Routine at 7924",
+"description": "Run Baby Run: Routine at 7924. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7924.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 7924"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7924.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7914.html">7914</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7924">Map</a></td>
+<td class="next">
+Next: <a href="79CA.html">79CA</a>
+</td>
+</tr>
+</table>
+<div class="description">7924: Start Next Maze</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="7093.html">Check_MazeEnd</a> and <a href="71CD.html">Check_GameOver</a>.
+</div>
+<div class="paragraph">
+Moves on to the next maze. The first maze comes round again after the fifth.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_NextMaze</td>
+<td class="address-2"><span id="7924"></span>7924</td>
+<td class="instruction">LD DE,$4001</td>
+<td class="comment-1" rowspan="5">Clear all 1800 bytes of 4000 (screen buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7927"></span>7927</td>
+<td class="instruction">LD BC,$17FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="792a"></span>792A</td>
+<td class="instruction">LD HL,$4000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="792d"></span>792D</td>
+<td class="instruction">LD (HL),$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="792f"></span>792F</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7931"></span>7931</td>
+<td class="instruction">LD HL,$65E7</td>
+<td class="comment-1" rowspan="2">Increase *<a href="65E7.html">Current_Maze</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7934"></span>7934</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7935"></span>7935</td>
+<td class="instruction">LD A,$06</td>
+<td class="comment-1" rowspan="3">Jump to <a href="7924.html#793c">Start_NextMaze_Choose</a> unless this has gone past the last maze.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7937"></span>7937</td>
+<td class="instruction">CP (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7938"></span>7938</td>
+<td class="instruction">JR NZ,<a href="7924.html#793c">Start_NextMaze_Choose</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="793a"></span>793A</td>
+<td class="instruction">LD (HL),$01</td>
+<td class="comment-1" rowspan="1">Write 01 to *<a href="65E7.html">Current_Maze</a>, to go back to the first maze.</td>
+</tr>
+<tr>
+<td class="asm-label">Start_NextMaze_Choose</td>
+<td class="address-2"><span id="793c"></span>793C</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the maze number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="793d"></span>793D</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="2">Jump to <a href="7924.html#7966">Colours_HuddersfieldFoundry</a> if this is maze 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="793f"></span>793F</td>
+<td class="instruction">JR Z,<a href="7924.html#7966">Colours_HuddersfieldFoundry</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7941"></span>7941</td>
+<td class="instruction">CP $03</td>
+<td class="comment-1" rowspan="2">Jump to <a href="7924.html#797f">Colours_RoyalAlbertDock</a> if this is maze 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7943"></span>7943</td>
+<td class="instruction">JR Z,<a href="7924.html#797f">Colours_RoyalAlbertDock</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7945"></span>7945</td>
+<td class="instruction">CP $04</td>
+<td class="comment-1" rowspan="2">Jump to <a href="7924.html#7998">Colours_GranthamScrapYard</a> if this is maze 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7947"></span>7947</td>
+<td class="instruction">JR Z,<a href="7924.html#7998">Colours_GranthamScrapYard</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7949"></span>7949</td>
+<td class="instruction">CP $05</td>
+<td class="comment-1" rowspan="2">Jump to <a href="7924.html#79b1">Colours_OxfordBrewery</a> if this is maze 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="794b"></span>794B</td>
+<td class="instruction">JR Z,<a href="7924.html#79b1">Colours_OxfordBrewery</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="794d"></span>
+<div class="comments">
+<div class="paragraph">
+Set the colours and the speed for Bolton Gas Works. The BASIC program changes the delay here, to suit the speed which the player chose.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Colours_BoltonGasWorks</td>
+<td class="address-1"><span id="794d"></span>794D</td>
+<td class="instruction">LD HL,$65E8</td>
+<td class="comment-1" rowspan="2">Write INK:CYAN, PAPER:BLACK (BRIGHT) to *<a href="65E8.html">Road_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7950"></span>7950</td>
+<td class="instruction">LD (HL),$45</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7952"></span>7952</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write INK:YELLOW, PAPER:RED (BRIGHT) to *<a href="65E9.html">Wall_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7953"></span>7953</td>
+<td class="instruction">LD (HL),$56</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7955"></span>7955</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write INK:WHITE, PAPER:BLACK (BRIGHT) to *<a href="65EA.html">ChaseCar_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7956"></span>7956</td>
+<td class="instruction">LD (HL),$47</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7958"></span>7958</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write INK:YELLOW, PAPER:BLACK (BRIGHT) to *<a href="65EB.html">GunCar_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7959"></span>7959</td>
+<td class="instruction">LD (HL),$46</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="795b"></span>795B</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write 11 to *<a href="65EC.html">Game_Delay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="795c"></span>795C</td>
+<td class="instruction">LD (HL),$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="795e"></span>795E</td>
+<td class="instruction">LD HL,$5C48</td>
+<td class="comment-1" rowspan="2">Write INK:CYAN, PAPER:BLACK to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C48.html">BORDCR</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7961"></span>7961</td>
+<td class="instruction">LD (HL),$05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7963"></span>7963</td>
+<td class="instruction">JP <a href="79E0.html">Prepare_BoltonGasWorks</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="79E0.html">Prepare_BoltonGasWorks</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7966"></span>
+<div class="comments">
+<div class="paragraph">
+Set the colours and the speed for Huddersfield Foundry. The BASIC program changes the delay here, to suit the speed which the player chose.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Colours_HuddersfieldFoundry</td>
+<td class="address-2"><span id="7966"></span>7966</td>
+<td class="instruction">LD HL,$65E8</td>
+<td class="comment-1" rowspan="2">Write INK:CYAN, PAPER:BLUE (BRIGHT) to *<a href="65E8.html">Road_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7969"></span>7969</td>
+<td class="instruction">LD (HL),$4D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="796b"></span>796B</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write INK:BLACK, PAPER:WHITE to *<a href="65E9.html">Wall_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="796c"></span>796C</td>
+<td class="instruction">LD (HL),$38</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="796e"></span>796E</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write INK:WHITE, PAPER:BLUE (BRIGHT) to *<a href="65EA.html">ChaseCar_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="796f"></span>796F</td>
+<td class="instruction">LD (HL),$4F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7971"></span>7971</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write INK:YELLOW, PAPER:BLUE (BRIGHT) to *<a href="65EB.html">GunCar_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7972"></span>7972</td>
+<td class="instruction">LD (HL),$4E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7974"></span>7974</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write 0E to *<a href="65EC.html">Game_Delay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7975"></span>7975</td>
+<td class="instruction">LD (HL),$0E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7977"></span>7977</td>
+<td class="instruction">LD HL,$5C48</td>
+<td class="comment-1" rowspan="2">Write INK:CYAN, PAPER:BLUE to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C48.html">BORDCR</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="797a"></span>797A</td>
+<td class="instruction">LD (HL),$0D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="797c"></span>797C</td>
+<td class="instruction">JP <a href="7A1C.html">Prepare_HuddersfieldFoundry</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="7A1C.html">Prepare_HuddersfieldFoundry</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="797f"></span>
+<div class="comments">
+<div class="paragraph">
+Set the colours and the speed for Royal Albert Dock. The BASIC program changes the delay here, to suit the speed which the player chose.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Colours_RoyalAlbertDock</td>
+<td class="address-2"><span id="797f"></span>797F</td>
+<td class="instruction">LD HL,$65E8</td>
+<td class="comment-1" rowspan="2">Write INK:CYAN, PAPER:BLACK (BRIGHT) to *<a href="65E8.html">Road_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7982"></span>7982</td>
+<td class="instruction">LD (HL),$45</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7984"></span>7984</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write INK:CYAN, PAPER:BLUE (BRIGHT) to *<a href="65E9.html">Wall_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7985"></span>7985</td>
+<td class="instruction">LD (HL),$4D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7987"></span>7987</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write INK:WHITE, PAPER:BLACK (BRIGHT) to *<a href="65EA.html">ChaseCar_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7988"></span>7988</td>
+<td class="instruction">LD (HL),$47</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="798a"></span>798A</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write INK:YELLOW, PAPER:BLACK (BRIGHT) to *<a href="65EB.html">GunCar_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="798b"></span>798B</td>
+<td class="instruction">LD (HL),$46</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="798d"></span>798D</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write 0C to *<a href="65EC.html">Game_Delay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="798e"></span>798E</td>
+<td class="instruction">LD (HL),$0C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7990"></span>7990</td>
+<td class="instruction">LD HL,$5C48</td>
+<td class="comment-1" rowspan="2">Write INK:CYAN, PAPER:BLACK to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C48.html">BORDCR</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7993"></span>7993</td>
+<td class="instruction">LD (HL),$05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7995"></span>7995</td>
+<td class="instruction">JP <a href="7A58.html">Prepare_RoyalAlbertDock</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="7A58.html">Prepare_RoyalAlbertDock</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7998"></span>
+<div class="comments">
+<div class="paragraph">
+Set the colours and the speed for Grantham Scrap Yard. The BASIC program changes the delay here, to suit the speed which the player chose.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Colours_GranthamScrapYard</td>
+<td class="address-2"><span id="7998"></span>7998</td>
+<td class="instruction">LD HL,$65E8</td>
+<td class="comment-1" rowspan="2">Write INK:CYAN, PAPER:BLUE (BRIGHT) to *<a href="65E8.html">Road_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="799b"></span>799B</td>
+<td class="instruction">LD (HL),$4D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="799d"></span>799D</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write INK:YELLOW, PAPER:BLACK to *<a href="65E9.html">Wall_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="799e"></span>799E</td>
+<td class="instruction">LD (HL),$06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79a0"></span>79A0</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write INK:WHITE, PAPER:BLUE (BRIGHT) to *<a href="65EA.html">ChaseCar_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79a1"></span>79A1</td>
+<td class="instruction">LD (HL),$4F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79a3"></span>79A3</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write INK:YELLOW, PAPER:BLUE (BRIGHT) to *<a href="65EB.html">GunCar_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79a4"></span>79A4</td>
+<td class="instruction">LD (HL),$4E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79a6"></span>79A6</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write 0F to *<a href="65EC.html">Game_Delay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79a7"></span>79A7</td>
+<td class="instruction">LD (HL),$0F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79a9"></span>79A9</td>
+<td class="instruction">LD HL,$5C48</td>
+<td class="comment-1" rowspan="2">Write INK:CYAN, PAPER:BLUE to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C48.html">BORDCR</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79ac"></span>79AC</td>
+<td class="instruction">LD (HL),$0D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79ae"></span>79AE</td>
+<td class="instruction">JP <a href="7A94.html">Prepare_GranthamScrapYard</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="7A94.html">Prepare_GranthamScrapYard</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="79b1"></span>
+<div class="comments">
+<div class="paragraph">
+Set the colours and the speed for Oxford Brewery. The BASIC program changes the delay here, to suit the speed which the player chose.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Colours_OxfordBrewery</td>
+<td class="address-2"><span id="79b1"></span>79B1</td>
+<td class="instruction">LD HL,$65E8</td>
+<td class="comment-1" rowspan="2">Write INK:CYAN, PAPER:BLACK (BRIGHT) to *<a href="65E8.html">Road_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79b4"></span>79B4</td>
+<td class="instruction">LD (HL),$45</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79b6"></span>79B6</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write INK:MAGENTA, PAPER:WHITE to *<a href="65E9.html">Wall_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79b7"></span>79B7</td>
+<td class="instruction">LD (HL),$3B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79b9"></span>79B9</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write INK:WHITE, PAPER:BLACK (BRIGHT) to *<a href="65EA.html">ChaseCar_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79ba"></span>79BA</td>
+<td class="instruction">LD (HL),$47</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79bc"></span>79BC</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write INK:YELLOW, PAPER:BLACK (BRIGHT) to *<a href="65EB.html">GunCar_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79bd"></span>79BD</td>
+<td class="instruction">LD (HL),$46</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79bf"></span>79BF</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Write 10 to *<a href="65EC.html">Game_Delay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79c0"></span>79C0</td>
+<td class="instruction">LD (HL),$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79c2"></span>79C2</td>
+<td class="instruction">LD HL,$5C48</td>
+<td class="comment-1" rowspan="2">Write INK:CYAN, PAPER:BLACK to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C48.html">BORDCR</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79c5"></span>79C5</td>
+<td class="instruction">LD (HL),$05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79c7"></span>79C7</td>
+<td class="instruction">JP <a href="7AD0.html">Prepare_OxfordBrewery</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="7AD0.html">Prepare_OxfordBrewery</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7914.html">7914</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7924">Map</a></td>
+<td class="next">
+Next: <a href="79CA.html">79CA</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../dec/asm/31012.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

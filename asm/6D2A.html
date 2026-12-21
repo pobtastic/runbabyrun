@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Routine at 6D2A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Routine at 6D2A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Routine at 6D2A" />
+<meta property="og:description" content="Run Baby Run: Routine at 6D2A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6D2A.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6D2A.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Routine at 6D2A",
+"name": "Run Baby Run: Routine at 6D2A",
+"description": "Run Baby Run: Routine at 6D2A. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6D2A.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 6D2A"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/6D2A.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="6CFD.html">6CFD</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6d2a">Map</a></td>
+<td class="next">
+Next: <a href="6DDE.html">6DDE</a>
+</td>
+</tr>
+</table>
+<div class="description">6D2A: Move Other Cars</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="6BE0.html">Handle_Controls</a>.
+</div>
+<div class="paragraph">
+Counts the turns, and starts the chase cars and the gun car at set times. Every car which has started then moves along the player's trail. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Turn</th>
+<th colspan="1" rowspan="1">Event</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">08</td>
+<td class="centre" colspan="1" rowspan="1">The first chase car starts</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">1B</td>
+<td class="centre" colspan="1" rowspan="1">The second chase car starts</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">2A</td>
+<td class="centre" colspan="1" rowspan="1">The third chase car starts</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">4D</td>
+<td class="centre" colspan="1" rowspan="1">The fourth chase car starts</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">64</td>
+<td class="centre" colspan="1" rowspan="1">The fifth chase car starts</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">81</td>
+<td class="centre" colspan="1" rowspan="1">The sixth chase car and the gun car start</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">A0</td>
+<td class="centre" colspan="1" rowspan="1">The gun car parks at the entrance</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_OtherCars</td>
+<td class="address-2"><span id="6d2a"></span>6D2A</td>
+<td class="instruction">LD HL,$65F0</td>
+<td class="comment-1" rowspan="8">Increase the turn counter at *<a href="65F0.html">Turn_Counter</a> by one, and keep a copy in <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d2d"></span>6D2D</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d2e"></span>6D2E</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d2f"></span>6D2F</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d30"></span>6D30</td>
+<td class="instruction">INC BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d31"></span>6D31</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d32"></span>6D32</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d33"></span>6D33</td>
+<td class="instruction">LD (HL),C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6d34"></span>
+<div class="comments">
+<div class="paragraph">
+See whether it's time for the next car to start.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d34"></span>6D34</td>
+<td class="instruction">LD HL,$0008</td>
+<td class="comment-1" rowspan="4">Jump to <a href="6D2A.html#6d41">Start_ChaseCar_Second</a> unless this is turn 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d37"></span>6D37</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d38"></span>6D38</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d3a"></span>6D3A</td>
+<td class="instruction">JR NZ,<a href="6D2A.html#6d41">Start_ChaseCar_Second</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d3c"></span>6D3C</td>
+<td class="instruction">LD HL,$65F5</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="65F5.html">ChaseCar_First_State</a>, to start the first chase car.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d3f"></span>6D3F</td>
+<td class="instruction">LD (HL),$01</td>
+</tr>
+<tr>
+<td class="asm-label">Start_ChaseCar_Second</td>
+<td class="address-2"><span id="6d41"></span>6D41</td>
+<td class="instruction">LD HL,$001B</td>
+<td class="comment-1" rowspan="4">Jump to <a href="6D2A.html#6d4e">Start_ChaseCar_Third</a> unless this is turn 1B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d44"></span>6D44</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d45"></span>6D45</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d47"></span>6D47</td>
+<td class="instruction">JR NZ,<a href="6D2A.html#6d4e">Start_ChaseCar_Third</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d49"></span>6D49</td>
+<td class="instruction">LD HL,$65F6</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="65F5.html#65f6">ChaseCar_Second_State</a>, to start the second chase car.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d4c"></span>6D4C</td>
+<td class="instruction">LD (HL),$01</td>
+</tr>
+<tr>
+<td class="asm-label">Start_ChaseCar_Third</td>
+<td class="address-2"><span id="6d4e"></span>6D4E</td>
+<td class="instruction">LD HL,$002A</td>
+<td class="comment-1" rowspan="4">Jump to <a href="6D2A.html#6d5b">Start_ChaseCar_Fourth</a> unless this is turn 2A.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d51"></span>6D51</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d52"></span>6D52</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d54"></span>6D54</td>
+<td class="instruction">JR NZ,<a href="6D2A.html#6d5b">Start_ChaseCar_Fourth</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d56"></span>6D56</td>
+<td class="instruction">LD HL,$65F7</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="65F5.html#65f7">ChaseCar_Third_State</a>, to start the third chase car.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d59"></span>6D59</td>
+<td class="instruction">LD (HL),$01</td>
+</tr>
+<tr>
+<td class="asm-label">Start_ChaseCar_Fourth</td>
+<td class="address-2"><span id="6d5b"></span>6D5B</td>
+<td class="instruction">LD HL,$004D</td>
+<td class="comment-1" rowspan="4">Jump to <a href="6D2A.html#6d68">Start_ChaseCar_Fifth</a> unless this is turn 4D.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d5e"></span>6D5E</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d5f"></span>6D5F</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d61"></span>6D61</td>
+<td class="instruction">JR NZ,<a href="6D2A.html#6d68">Start_ChaseCar_Fifth</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d63"></span>6D63</td>
+<td class="instruction">LD HL,$65F8</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="65F5.html#65f8">ChaseCar_Fourth_State</a>, to start the fourth chase car.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d66"></span>6D66</td>
+<td class="instruction">LD (HL),$01</td>
+</tr>
+<tr>
+<td class="asm-label">Start_ChaseCar_Fifth</td>
+<td class="address-2"><span id="6d68"></span>6D68</td>
+<td class="instruction">LD HL,$0064</td>
+<td class="comment-1" rowspan="4">Jump to <a href="6D2A.html#6d75">Start_ChaseCar_Sixth</a> unless this is turn 64.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d6b"></span>6D6B</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d6c"></span>6D6C</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d6e"></span>6D6E</td>
+<td class="instruction">JR NZ,<a href="6D2A.html#6d75">Start_ChaseCar_Sixth</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d70"></span>6D70</td>
+<td class="instruction">LD HL,$65F9</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="65F5.html#65f9">ChaseCar_Fifth_State</a>, to start the fifth chase car.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d73"></span>6D73</td>
+<td class="instruction">LD (HL),$01</td>
+</tr>
+<tr>
+<td class="asm-label">Start_ChaseCar_Sixth</td>
+<td class="address-2"><span id="6d75"></span>6D75</td>
+<td class="instruction">LD HL,$0081</td>
+<td class="comment-1" rowspan="4">Jump to <a href="6D2A.html#6d82">Start_GunCar</a> unless this is turn 81.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d78"></span>6D78</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d79"></span>6D79</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d7b"></span>6D7B</td>
+<td class="instruction">JR NZ,<a href="6D2A.html#6d82">Start_GunCar</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d7d"></span>6D7D</td>
+<td class="instruction">LD HL,$65FA</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="65F5.html#65fa">ChaseCar_Sixth_State</a>, to start the sixth chase car.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d80"></span>6D80</td>
+<td class="instruction">LD (HL),$01</td>
+</tr>
+<tr>
+<td class="asm-label">Start_GunCar</td>
+<td class="address-2"><span id="6d82"></span>6D82</td>
+<td class="instruction">LD HL,$0081</td>
+<td class="comment-1" rowspan="4">Jump to <a href="6D2A.html#6d8f">Test_ParkGunCar</a> unless this is turn 81.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d85"></span>6D85</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d86"></span>6D86</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d88"></span>6D88</td>
+<td class="instruction">JR NZ,<a href="6D2A.html#6d8f">Test_ParkGunCar</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d8a"></span>6D8A</td>
+<td class="instruction">LD HL,$65FB</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="65F5.html#65fb">GunCar_State</a>, to start the gun car.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d8d"></span>6D8D</td>
+<td class="instruction">LD (HL),$01</td>
+</tr>
+<tr>
+<td class="asm-label">Test_ParkGunCar</td>
+<td class="address-2"><span id="6d8f"></span>6D8F</td>
+<td class="instruction">LD HL,$00A0</td>
+<td class="comment-1" rowspan="4">Jump to <a href="6D2A.html#6d9c">Move_FollowingCars</a> unless this is turn A0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d92"></span>6D92</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d93"></span>6D93</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d95"></span>6D95</td>
+<td class="instruction">JR NZ,<a href="6D2A.html#6d9c">Move_FollowingCars</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d97"></span>6D97</td>
+<td class="instruction">CALL <a href="6401.html">Park_GunCar</a></td>
+<td class="comment-1" rowspan="1">Call <a href="6401.html">Park_GunCar</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d9a"></span>6D9A</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="2">No operation.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d9b"></span>6D9B</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6d9c"></span>
+<div class="comments">
+<div class="paragraph">
+Move the cars which are following the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_FollowingCars</td>
+<td class="address-2"><span id="6d9c"></span>6D9C</td>
+<td class="instruction">LD HL,$65F5</td>
+<td class="comment-1" rowspan="4">Call <a href="77E3.html">Move_ChaseCar_First</a> if the first chase car is following the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6d9f"></span>6D9F</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6da0"></span>6DA0</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6da2"></span>6DA2</td>
+<td class="instruction">CALL Z,<a href="77E3.html">Move_ChaseCar_First</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6da5"></span>6DA5</td>
+<td class="instruction">LD HL,$65F6</td>
+<td class="comment-1" rowspan="4">Call <a href="783F.html">Move_ChaseCar_Second</a> if the second chase car is following the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6da8"></span>6DA8</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6da9"></span>6DA9</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6dab"></span>6DAB</td>
+<td class="instruction">CALL Z,<a href="783F.html">Move_ChaseCar_Second</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6dae"></span>6DAE</td>
+<td class="instruction">LD HL,$65F7</td>
+<td class="comment-1" rowspan="4">Call <a href="74CD.html">Move_ChaseCar_Third</a> if the third chase car is following the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6db1"></span>6DB1</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6db2"></span>6DB2</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6db4"></span>6DB4</td>
+<td class="instruction">CALL Z,<a href="74CD.html">Move_ChaseCar_Third</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6db7"></span>6DB7</td>
+<td class="instruction">LD HL,$65F8</td>
+<td class="comment-1" rowspan="4">Call <a href="7469.html">Move_ChaseCar_Fourth</a> if the fourth chase car is following the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6dba"></span>6DBA</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6dbb"></span>6DBB</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6dbd"></span>6DBD</td>
+<td class="instruction">CALL Z,<a href="7469.html">Move_ChaseCar_Fourth</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6dc0"></span>6DC0</td>
+<td class="instruction">LD HL,$65F9</td>
+<td class="comment-1" rowspan="4">Call <a href="7405.html">Move_ChaseCar_Fifth</a> if the fifth chase car is following the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6dc3"></span>6DC3</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6dc4"></span>6DC4</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6dc6"></span>6DC6</td>
+<td class="instruction">CALL Z,<a href="7405.html">Move_ChaseCar_Fifth</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6dc9"></span>6DC9</td>
+<td class="instruction">LD HL,$65FA</td>
+<td class="comment-1" rowspan="4">Call <a href="73A1.html">Move_ChaseCar_Sixth</a> if the sixth chase car is following the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6dcc"></span>6DCC</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6dcd"></span>6DCD</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6dcf"></span>6DCF</td>
+<td class="instruction">CALL Z,<a href="73A1.html">Move_ChaseCar_Sixth</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6dd2"></span>6DD2</td>
+<td class="instruction">LD HL,$65FB</td>
+<td class="comment-1" rowspan="4">Call <a href="7328.html">Move_FollowingGunCar</a> if the gun car is following the player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6dd5"></span>6DD5</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6dd6"></span>6DD6</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6dd8"></span>6DD8</td>
+<td class="instruction">CALL Z,<a href="7328.html">Move_FollowingGunCar</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ddb"></span>6DDB</td>
+<td class="instruction">JP <a href="6E8D.html">Check_PlayerCollision</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6E8D.html">Check_PlayerCollision</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="6CFD.html">6CFD</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6d2a">Map</a></td>
+<td class="next">
+Next: <a href="6DDE.html">6DDE</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../dec/asm/27946.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Routine at 29330</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Routine at 29330. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Routine at 29330" />
+<meta property="og:description" content="Run Baby Run: Routine at 29330. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/29330.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/29330.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Routine at 29330",
+"name": "Run Baby Run: Routine at 29330",
+"description": "Run Baby Run: Routine at 29330. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/29330.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 29330"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/29330.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="29318.html">29318</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#29330">Map</a></td>
+<td class="next">
+Next: <a href="29351.html">29351</a>
+</td>
+</tr>
+</table>
+<div class="description">29330: Play Crash Sound</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="25801.html">Fire_Gun</a> and <a href="28301.html">Check_PlayerCollision</a>.
+</div>
+<div class="paragraph">
+Plays a long run of falling notes, for when the player crashes or is shot. The BASIC program also calls this, as part of the opening tune.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_CrashSound</td>
+<td class="address-2"><span id="29330"></span>29330</td>
+<td class="instruction">JR <a href="29318.html">Reset_EnginePause</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="29318.html">Reset_EnginePause</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="29332"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="29318.html">Reset_EnginePause</a>.
+</div>
+<div class="paragraph">
+The engine pause has been reset, and the note counter is now set.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_CrashSound_Start</td>
+<td class="address-2"><span id="29332"></span>29332</td>
+<td class="instruction">LD HL,100</td>
+<td class="comment-1" rowspan="1">Set the pitch to 0100.</td>
+</tr>
+<tr>
+<td class="asm-label">Play_CrashSound_Loop</td>
+<td class="address-2"><span id="29335"></span>29335</td>
+<td class="instruction">LD DE,3</td>
+<td class="comment-1" rowspan="1">Set the length of the note to 4 cycles.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29338"></span>29338</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash the pitch and the note counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29339"></span>29339</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29340"></span>29340</td>
+<td class="instruction">CALL <a href="25501.html">Play_Tone</a></td>
+<td class="comment-1" rowspan="1">Call <a href="25501.html">Play_Tone</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29343"></span>29343</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="2">Restore the note counter and the pitch from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29344"></span>29344</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29345"></span>29345</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Lower the note, by adding 2 to the pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29346"></span>29346</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29347"></span>29347</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the note counter by one, and jump back to <a href="29330.html#29335">Play_CrashSound_Loop</a> until they've all played.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29348"></span>29348</td>
+<td class="instruction">JR NZ,<a href="29330.html#29335">Play_CrashSound_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29350"></span>29350</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="29318.html">29318</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#29330">Map</a></td>
+<td class="next">
+Next: <a href="29351.html">29351</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../../asm/7292.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

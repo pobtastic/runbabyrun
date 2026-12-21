@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Routine at 64C9</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Routine at 64C9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Routine at 64C9" />
+<meta property="og:description" content="Run Baby Run: Routine at 64C9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/64C9.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/64C9.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Routine at 64C9",
+"name": "Run Baby Run: Routine at 64C9",
+"description": "Run Baby Run: Routine at 64C9. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/64C9.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 64C9"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/64C9.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="6489.html">6489</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64c9">Map</a></td>
+<td class="next">
+Next: <a href="6588.html">6588</a>
+</td>
+</tr>
+</table>
+<div class="description">64C9: Fire Gun</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="70D8.html">Move_GunCar</a>.
+</div>
+<div class="paragraph">
+Fires the gun car's gun straight up the screen. The shot blows holes in up to four pieces of wall. It ends the maze if it hits the front of the player's car.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_Gun</td>
+<td class="address-2"><span id="64c9"></span>64C9</td>
+<td class="instruction">LD HL,$663F</td>
+<td class="comment-1" rowspan="2">Write 04 to *<a href="663F.html">ShotWall_Counter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64cc"></span>64CC</td>
+<td class="instruction">LD (HL),$04</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="64ce"></span>
+<div class="comments">
+<div class="paragraph">
+Start a shot in the cell above the gun car. This is repeated after every hit on a wall, and the next shot goes through the hole.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_Gun_NextShot</td>
+<td class="address-2"><span id="64ce"></span>64CE</td>
+<td class="instruction">LD HL,$662B</td>
+<td class="comment-1" rowspan="6">Copy the front position of the gun car from *<a href="660F.html#662b">GunCar_FrontPosition</a> to <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64d1"></span>64D1</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64d2"></span>64D2</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64d3"></span>64D3</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64d4"></span>64D4</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64d5"></span>64D5</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64d6"></span>64D6</td>
+<td class="instruction">LD BC,$0020</td>
+<td class="comment-1" rowspan="3">Move up one character row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64d9"></span>64D9</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64da"></span>64DA</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64dc"></span>64DC</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="6">Write the position of the shot to *<a href="663A.html">Shot_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64dd"></span>64DD</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64de"></span>64DE</td>
+<td class="instruction">LD HL,$663A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64e1"></span>64E1</td>
+<td class="instruction">LD (HL),C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64e2"></span>64E2</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64e3"></span>64E3</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="64e4"></span>
+<div class="comments">
+<div class="paragraph">
+See whether the shot has hit the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_Gun_Loop</td>
+<td class="address-2"><span id="64e4"></span>64E4</td>
+<td class="instruction">LD HL,$660F</td>
+<td class="comment-1" rowspan="6">Copy the front position of the player from *<a href="660F.html">Player_FrontPosition</a> to <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64e7"></span>64E7</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64e8"></span>64E8</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64e9"></span>64E9</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64ea"></span>64EA</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64eb"></span>64EB</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64ec"></span>64EC</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="3">Jump to <a href="64C9.html#64fa">Fire_Gun_Draw</a> if the shot isn't in the same place.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64ed"></span>64ED</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64ef"></span>64EF</td>
+<td class="instruction">JR NZ,<a href="64C9.html#64fa">Fire_Gun_Draw</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64f1"></span>64F1</td>
+<td class="instruction">CALL <a href="7292.html">Play_CrashSound</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7292.html">Play_CrashSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64f4"></span>64F4</td>
+<td class="instruction">LD HL,$6638</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="6638.html">PlayerShot_Flag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64f7"></span>64F7</td>
+<td class="instruction">LD (HL),$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64f9"></span>64F9</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="64fa"></span>
+<div class="comments">
+<div class="paragraph">
+The shot has missed the player, so show it for a moment.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_Gun_Draw</td>
+<td class="address-2"><span id="64fa"></span>64FA</td>
+<td class="instruction">LD HL,$663A</td>
+<td class="comment-1" rowspan="6">Copy the position of the shot from *<a href="663A.html">Shot_Position</a> to <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64fd"></span>64FD</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64fe"></span>64FE</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64ff"></span>64FF</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6500"></span>6500</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6501"></span>6501</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6502"></span>6502</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="1">Set a counter for the 08 pixel rows of the cell.</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_Gun_Draw_Loop</td>
+<td class="address-2"><span id="6504"></span>6504</td>
+<td class="instruction">LD (HL),$18</td>
+<td class="comment-1" rowspan="2">Draw a vertical bar in the middle of the cell, and move down one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6506"></span>6506</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6507"></span>6507</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the row counter by one, and jump back to <a href="64C9.html#6504">Fire_Gun_Draw_Loop</a> until the shot is drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6508"></span>6508</td>
+<td class="instruction">JR NZ,<a href="64C9.html#6504">Fire_Gun_Draw_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="650a"></span>
+<div class="comments">
+<div class="paragraph">
+Two short clicks make the sound of the shot.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="650a"></span>650A</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1">Set a counter for 02 clicks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="650c"></span>650C</td>
+<td class="instruction">LD HL,$0078</td>
+<td class="comment-1" rowspan="1">Set the pitch to 0078.</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_Gun_Sound_Loop</td>
+<td class="address-2"><span id="650f"></span>650F</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash the pitch and the click counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6510"></span>6510</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6511"></span>6511</td>
+<td class="instruction">LD DE,$0000</td>
+<td class="comment-1" rowspan="1">Set the length to a single cycle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6514"></span>6514</td>
+<td class="instruction">CALL <a href="639D.html">Play_Tone</a></td>
+<td class="comment-1" rowspan="1">Call <a href="639D.html">Play_Tone</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6517"></span>6517</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="2">Restore the click counter and the pitch from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6518"></span>6518</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6519"></span>6519</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="4">Raise the note by taking 04 off the pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="651a"></span>651A</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="651b"></span>651B</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="651c"></span>651C</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="651d"></span>651D</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the click counter by one, and jump back to <a href="64C9.html#650f">Fire_Gun_Sound_Loop</a> until both clicks have played.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="651e"></span>651E</td>
+<td class="instruction">JR NZ,<a href="64C9.html#650f">Fire_Gun_Sound_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6520"></span>
+<div class="comments">
+<div class="paragraph">
+Rub out the shot, and anything else in the same cell.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6520"></span>6520</td>
+<td class="instruction">LD HL,$663A</td>
+<td class="comment-1" rowspan="6">Copy the position of the shot from *<a href="663A.html">Shot_Position</a> to <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6523"></span>6523</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6524"></span>6524</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6525"></span>6525</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6526"></span>6526</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6527"></span>6527</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6528"></span>6528</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="1">Set a counter for the 08 pixel rows of the cell.</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_Gun_Clear_Loop</td>
+<td class="address-2"><span id="652a"></span>652A</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="2">Clear a pixel row, and move down one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="652c"></span>652C</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="652d"></span>652D</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the row counter by one, and jump back to <a href="64C9.html#652a">Fire_Gun_Clear_Loop</a> until the cell is clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="652e"></span>652E</td>
+<td class="instruction">JR NZ,<a href="64C9.html#652a">Fire_Gun_Clear_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6530"></span>
+<div class="comments">
+<div class="paragraph">
+See whether that was a piece of wall.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6530"></span>6530</td>
+<td class="instruction">LD HL,$663A</td>
+<td class="comment-1" rowspan="6">Copy the position of the shot from *<a href="663A.html">Shot_Position</a> to <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6533"></span>6533</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6534"></span>6534</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6535"></span>6535</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6536"></span>6536</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6537"></span>6537</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6538"></span>6538</td>
+<td class="instruction">CALL <a href="7563.html">Convert_ToAttributeAddress</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7563.html">Convert_ToAttributeAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="653b"></span>653B</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="6">Jump to <a href="64C9.html#655b">Fire_Gun_MoveUp</a> if the cell isn't the wall colour in *<a href="65E9.html">Wall_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="653c"></span>653C</td>
+<td class="instruction">LD HL,$65E9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="653f"></span>653F</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6540"></span>6540</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6541"></span>6541</td>
+<td class="instruction">CP (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6542"></span>6542</td>
+<td class="instruction">JR NZ,<a href="64C9.html#655b">Fire_Gun_MoveUp</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6544"></span>6544</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="5">Turn the wall into road, using the colour in *<a href="65E8.html">Road_Colour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6545"></span>6545</td>
+<td class="instruction">LD HL,$65E8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6548"></span>6548</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6549"></span>6549</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="654a"></span>654A</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="654b"></span>654B</td>
+<td class="instruction">LD HL,$663F</td>
+<td class="comment-1" rowspan="2">Decrease *<a href="663F.html">ShotWall_Counter</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="654e"></span>654E</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="654f"></span>654F</td>
+<td class="instruction">LD HL,$663F</td>
+<td class="comment-1" rowspan="4">Return if four pieces of wall have been hit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6552"></span>6552</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6553"></span>6553</td>
+<td class="instruction">CP $00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6555"></span>6555</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6556"></span>6556</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="2">No operation.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6557"></span>6557</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6558"></span>6558</td>
+<td class="instruction">JP <a href="64C9.html#64ce">Fire_Gun_NextShot</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="64C9.html#64ce">Fire_Gun_NextShot</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="655b"></span>
+<div class="comments">
+<div class="paragraph">
+There was no wall here, so move the shot up to the next character row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_Gun_MoveUp</td>
+<td class="address-2"><span id="655b"></span>655B</td>
+<td class="instruction">LD HL,$663A</td>
+<td class="comment-1" rowspan="4">Load the position of the shot from *<a href="663A.html">Shot_Position</a> into <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="655e"></span>655E</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="655f"></span>655F</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6560"></span>6560</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6561"></span>6561</td>
+<td class="instruction">LD A,$1F</td>
+<td class="comment-1" rowspan="3">Jump to <a href="64C9.html#656c">Fire_Gun_StorePosition</a> if the shot isn't in the top row of a third of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6563"></span>6563</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6564"></span>6564</td>
+<td class="instruction">JR C,<a href="64C9.html#656c">Fire_Gun_StorePosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6566"></span>6566</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="1">Set a counter for the 07 pixel rows to step over.</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_Gun_PreviousThird_Loop</td>
+<td class="address-2"><span id="6568"></span>6568</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="3">Move back one pixel row, and jump back to <a href="64C9.html#6568">Fire_Gun_PreviousThird_Loop</a> until the position is in the third above.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6569"></span>6569</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="656a"></span>656A</td>
+<td class="instruction">JR NZ,<a href="64C9.html#6568">Fire_Gun_PreviousThird_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label">Fire_Gun_StorePosition</td>
+<td class="address-2"><span id="656c"></span>656C</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Copy the position of the shot to <span class="register">HL</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="656d"></span>656D</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="656e"></span>656E</td>
+<td class="instruction">LD BC,$0020</td>
+<td class="comment-1" rowspan="3">Move up one character row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6571"></span>6571</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6572"></span>6572</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6574"></span>6574</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="6">Write the new position of the shot to *<a href="663A.html">Shot_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6575"></span>6575</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6576"></span>6576</td>
+<td class="instruction">LD HL,$663A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6579"></span>6579</td>
+<td class="instruction">LD (HL),C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="657a"></span>657A</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="657b"></span>657B</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="657c"></span>
+<div class="comments">
+<div class="paragraph">
+Keep going until the shot gets near the top of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="657c"></span>657C</td>
+<td class="instruction">LD HL,$4020</td>
+<td class="comment-1" rowspan="4">Jump to <a href="64C9.html#6585">Fire_Gun_Continue</a> if the shot is still below 4020 (screen buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="657f"></span>657F</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6580"></span>6580</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6582"></span>6582</td>
+<td class="instruction">JR C,<a href="64C9.html#6585">Fire_Gun_Continue</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6584"></span>6584</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6585"></span>
+<div class="comments">
+<div class="paragraph">
+The shot hasn't reached the top yet.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_Gun_Continue</td>
+<td class="address-2"><span id="6585"></span>6585</td>
+<td class="instruction">JP <a href="64C9.html#64e4">Fire_Gun_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="64C9.html#64e4">Fire_Gun_Loop</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="6489.html">6489</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64c9">Map</a></td>
+<td class="next">
+Next: <a href="6588.html">6588</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../dec/asm/25801.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Routine at 27901</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Routine at 27901. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Routine at 27901" />
+<meta property="og:description" content="Run Baby Run: Routine at 27901. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/27901.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/27901.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Routine at 27901",
+"name": "Run Baby Run: Routine at 27901",
+"description": "Run Baby Run: Routine at 27901. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/27901.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 27901"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/27901.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="27900.html">27900</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#27901">Map</a></td>
+<td class="next">
+Next: <a href="27946.html">27946</a>
+</td>
+</tr>
+</table>
+<div class="description">27901: Move Player</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="27616.html">Handle_Controls</a>.
+</div>
+<div class="paragraph">
+Moves the player's car forward by one cell, in the direction it's facing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Player</td>
+<td class="address-2"><span id="27901"></span>27901</td>
+<td class="instruction">CALL <a href="30075.html">Add_TrailMove</a></td>
+<td class="comment-1" rowspan="1">Call <a href="30075.html">Add_TrailMove</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27904"></span>27904</td>
+<td class="instruction">LD HL,26001</td>
+<td class="comment-1" rowspan="3">Copy the direction from *<a href="26001.html">Player_Direction</a> to *<a href="26201.html#26205">Player_Trail_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27907"></span>27907</td>
+<td class="instruction">LD DE,26205</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27910"></span>27910</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27912"></span>27912</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="4">Call <a href="30101.html">Move_Player_Up</a> if the car is facing up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27913"></span>27913</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27914"></span>27914</td>
+<td class="instruction">CP 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27916"></span>27916</td>
+<td class="instruction">CALL Z,<a href="30101.html">Move_Player_Up</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27919"></span>27919</td>
+<td class="instruction">LD HL,26001</td>
+<td class="comment-1" rowspan="4">Call <a href="30261.html">Move_Player_Right</a> if the car is facing right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27922"></span>27922</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27923"></span>27923</td>
+<td class="instruction">CP 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27925"></span>27925</td>
+<td class="instruction">CALL Z,<a href="30261.html">Move_Player_Right</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27928"></span>27928</td>
+<td class="instruction">LD HL,26001</td>
+<td class="comment-1" rowspan="4">Call <a href="30401.html">Move_Player_Down</a> if the car is facing down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27931"></span>27931</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27932"></span>27932</td>
+<td class="instruction">CP 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27934"></span>27934</td>
+<td class="instruction">CALL Z,<a href="30401.html">Move_Player_Down</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27937"></span>27937</td>
+<td class="instruction">LD HL,26001</td>
+<td class="comment-1" rowspan="4">Call <a href="30561.html">Move_Player_Left</a> if the car is facing left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27940"></span>27940</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27941"></span>27941</td>
+<td class="instruction">CP 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27943"></span>27943</td>
+<td class="instruction">CALL Z,<a href="30561.html">Move_Player_Left</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+Continue on to <a href="27946.html">Move_OtherCars</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="27900.html">27900</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#27901">Map</a></td>
+<td class="next">
+Next: <a href="27946.html">27946</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../../asm/6CFD.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

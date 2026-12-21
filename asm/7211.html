@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Routine at 7211</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Routine at 7211. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Routine at 7211" />
+<meta property="og:description" content="Run Baby Run: Routine at 7211. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7211.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7211.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Routine at 7211",
+"name": "Run Baby Run: Routine at 7211",
+"description": "Run Baby Run: Routine at 7211. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7211.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 7211"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/7211.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="71DF.html">71DF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7211">Map</a></td>
+<td class="next">
+Next: <a href="726D.html">726D</a>
+</td>
+</tr>
+</table>
+<div class="description">7211: Check All Wrecked</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="7093.html">Check_MazeEnd</a>.
+</div>
+<div class="paragraph">
+Once the first five chase cars have been wrecked, this wrecks the sixth one too. It also sets the gun car off on its patrol, with a bonus of C8 points.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Check_AllWrecked</td>
+<td class="address-2"><span id="7211"></span>7211</td>
+<td class="instruction">LD HL,$65F5</td>
+<td class="comment-1" rowspan="4">Return unless the first chase car is wrecked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7214"></span>7214</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7215"></span>7215</td>
+<td class="instruction">CP $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7217"></span>7217</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7218"></span>7218</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Return unless the second chase car is wrecked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7219"></span>7219</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="721a"></span>721A</td>
+<td class="instruction">CP $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="721c"></span>721C</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="721d"></span>721D</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Return unless the third chase car is wrecked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="721e"></span>721E</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="721f"></span>721F</td>
+<td class="instruction">CP $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7221"></span>7221</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7222"></span>7222</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Return unless the fourth chase car is wrecked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7223"></span>7223</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7224"></span>7224</td>
+<td class="instruction">CP $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7226"></span>7226</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7227"></span>7227</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Return unless the fifth chase car is wrecked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7228"></span>7228</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7229"></span>7229</td>
+<td class="instruction">CP $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="722b"></span>722B</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="722c"></span>
+<div class="comments">
+<div class="paragraph">
+All five are wrecked, so draw a warning triangle over the sixth one as well.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="722c"></span>722C</td>
+<td class="instruction">LD HL,$6627</td>
+<td class="comment-1" rowspan="4">Load the front position of the sixth chase car from *<a href="660F.html#6627">ChaseCar_Sixth_FrontPosition</a> into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="722f"></span>722F</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7230"></span>7230</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7231"></span>7231</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7232"></span>7232</td>
+<td class="instruction">CALL <a href="72D9.html">Draw_WarningTriangle</a></td>
+<td class="comment-1" rowspan="1">Call <a href="72D9.html">Draw_WarningTriangle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7235"></span>7235</td>
+<td class="instruction">LD HL,$6629</td>
+<td class="comment-1" rowspan="4">Load the rear position of the sixth chase car from *<a href="660F.html#6629">ChaseCar_Sixth_RearPosition</a> into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7238"></span>7238</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7239"></span>7239</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="723a"></span>723A</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="723b"></span>723B</td>
+<td class="instruction">CALL <a href="72D9.html">Draw_WarningTriangle</a></td>
+<td class="comment-1" rowspan="1">Call <a href="72D9.html">Draw_WarningTriangle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="723e"></span>723E</td>
+<td class="instruction">LD HL,$65FA</td>
+<td class="comment-1" rowspan="2">Write 02 to *<a href="65F5.html#65fa">ChaseCar_Sixth_State</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7241"></span>7241</td>
+<td class="instruction">LD (HL),$02</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7243"></span>
+<div class="comments">
+<div class="paragraph">
+The rest only happens once, and only if the gun car isn't following the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7243"></span>7243</td>
+<td class="instruction">LD HL,$65FB</td>
+<td class="comment-1" rowspan="4">Return unless *<a href="65F5.html#65fb">GunCar_State</a> is 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7246"></span>7246</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7247"></span>7247</td>
+<td class="instruction">CP $00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7249"></span>7249</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="724a"></span>724A</td>
+<td class="instruction">LD (HL),$02</td>
+<td class="comment-1" rowspan="1">Write 02 to *<a href="65F5.html#65fb">GunCar_State</a>, so that the gun car starts firing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="724c"></span>724C</td>
+<td class="instruction">CALL <a href="72A7.html">Play_Siren</a></td>
+<td class="comment-1" rowspan="5">Play the siren five times, by calling <a href="72A7.html">Play_Siren</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="724f"></span>724F</td>
+<td class="instruction">CALL <a href="72A7.html">Play_Siren</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7252"></span>7252</td>
+<td class="instruction">CALL <a href="72A7.html">Play_Siren</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7255"></span>7255</td>
+<td class="instruction">CALL <a href="72A7.html">Play_Siren</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7258"></span>7258</td>
+<td class="instruction">CALL <a href="72A7.html">Play_Siren</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="725b"></span>725B</td>
+<td class="instruction">LD HL,$65ED</td>
+<td class="comment-1" rowspan="5">Load the score from *<a href="65ED.html">Score</a> into <span class="register">BC</span>, and stash the score pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="725e"></span>725E</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="725f"></span>725F</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7260"></span>7260</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7261"></span>7261</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7262"></span>7262</td>
+<td class="instruction">LD HL,$00C8</td>
+<td class="comment-1" rowspan="4">Add C8 points to the score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7265"></span>7265</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7266"></span>7266</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7267"></span>7267</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7268"></span>7268</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the score pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7269"></span>7269</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="3">Write the new score to *<a href="65ED.html">Score</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="726a"></span>726A</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="726b"></span>726B</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="726c"></span>726C</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="71DF.html">71DF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7211">Map</a></td>
+<td class="next">
+Next: <a href="726D.html">726D</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../dec/asm/29201.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

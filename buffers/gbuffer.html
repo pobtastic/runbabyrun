@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Game status buffer</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Game status buffer. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Game status buffer" />
+<meta property="og:description" content="Run Baby Run: Game status buffer. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/buffers/gbuffer.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/buffers/gbuffer.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Game status buffer",
+"name": "Run Baby Run: Game status buffer",
+"description": "Run Baby Run: Game status buffer. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/buffers/gbuffer.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/buffers/gbuffer.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="GameStatusBuffer">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<div class="map-intro"></div>
+<table class="map">
+<tr>
+<th>Address</th>
+<th class="map-length">Length</th>
+<th>Description</th>
+</tr>
+<tr>
+<td class="map-g"><span id="6591"></span><a href="../asm/6591.html">6591</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6591.html">Player Direction</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The direction in which the player's car is facing. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Value</th>
+<th colspan="1" rowspan="1">Direction</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">01</td>
+<td class="centre" colspan="1" rowspan="1">Up</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">02</td>
+<td class="centre" colspan="1" rowspan="1">Right</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">03</td>
+<td class="centre" colspan="1" rowspan="1">Down</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">04</td>
+<td class="centre" colspan="1" rowspan="1">Left</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65e7"></span><a href="../asm/65E7.html">65E7</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65E7.html">Current Maze</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of the current maze, from 01 to 05.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65e8"></span><a href="../asm/65E8.html">65E8</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65E8.html">Road Colour</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The colour of the bottom two rows, and of any road which a car has been along.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65e9"></span><a href="../asm/65E9.html">65E9</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65E9.html">Wall Colour</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The colour of the walls. The game recognises a wall by its colour.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65ea"></span><a href="../asm/65EA.html">65EA</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65EA.html">Chase Car Colour</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The colour of the six chase cars.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65eb"></span><a href="../asm/65EB.html">65EB</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65EB.html">Gun Car Colour</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The colour of the gun car.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65ec"></span><a href="../asm/65EC.html">65EC</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65EC.html">Game Delay</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of engine ticks to play on every turn. A lower number makes a faster game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65ed"></span><a href="../asm/65ED.html">65ED</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65ED.html">Score</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The score for this game. The BASIC program reads this when the game ends, and multiplies it by a bonus for the chosen speed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65ef"></span><a href="../asm/65EF.html">65EF</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65EF.html">Crash Counter</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Starts at 03 and goes up by one with every crash, or whenever the player goes home too early. The game is over when it reaches 08.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65f0"></span><a href="../asm/65F0.html">65F0</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65F0.html">Turn Counter</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of turns since the start of the maze. This decides when each car sets off, and whether the player has stayed out long enough to go home.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65f4"></span><a href="../asm/65F4.html">65F4</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65F4.html">Warning Triangle Counter</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts from 01 to 05, so that the warning triangles on the wrecks flicker.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65f5"></span><a href="../asm/65F5.html">65F5</a></td>
+<td class="map-length">7</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65F5.html">Car States</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+What each of the seven pursuing cars is doing. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Value</th>
+<th colspan="1" rowspan="1">State</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">00</td>
+<td class="centre" colspan="1" rowspan="1">Parked</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">01</td>
+<td class="centre" colspan="1" rowspan="1">Following the player</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">02</td>
+<td class="centre" colspan="1" rowspan="1">Wrecked (or firing, for the gun car)</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6600"></span><a href="../asm/6600.html">6600</a></td>
+<td class="map-length">6</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6600.html">Car Distances</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How many moves each of the chase cars is behind the player. These all go down by one whenever the player brakes or is held up by a wall.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="660f"></span><a href="../asm/660F.html">660F</a></td>
+<td class="map-length">32</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/660F.html">Car Positions</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The screen addresses of the front and the rear of every car.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6638"></span><a href="../asm/6638.html">6638</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6638.html">Player Shot Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set to 01 when the gun car shoots the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="663a"></span><a href="../asm/663A.html">663A</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/663A.html">Shot Position</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The screen address of the gun car's shot.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="663f"></span><a href="../asm/663F.html">663F</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/663F.html">Shot Wall Counter</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of pieces of wall which can still be hit in this burst of fire.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6643"></span><a href="../asm/6643.html">6643</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6643.html">Patrol Offset</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How far the gun car is along the bottom row, as an offset into <a href="../asm/6979.html">Starting_Trail</a>. Unlike most addresses the high byte comes first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6645"></span><a href="../asm/6645.html">6645</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6645.html">Patrol Direction</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set to 00 when the gun car is moving right, or 01 when it is moving left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="664e"></span><a href="../asm/664E.html">664E</a></td>
+<td class="map-length">8</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/664E.html">Blank Tile</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+An empty cell. This is drawn in place of the warning triangle, to make it flicker.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6659"></span><a href="../asm/6659.html">6659</a></td>
+<td class="map-length">800</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6659.html">Player Trail</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Where the player has been over the last A0 moves, with the latest first. The other cars follow the same trail, from a set number of moves behind. Each move takes up five bytes. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Offset</th>
+<th colspan="1" rowspan="1">Contents</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">00</td>
+<td class="centre" colspan="1" rowspan="1">Front position</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">02</td>
+<td class="centre" colspan="1" rowspan="1">Rear position</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">04</td>
+<td class="centre" colspan="1" rowspan="1">Direction</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../dec/buffers/gbuffer.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

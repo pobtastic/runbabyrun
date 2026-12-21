@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Routine at 29351</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Routine at 29351. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Routine at 29351" />
+<meta property="og:description" content="Run Baby Run: Routine at 29351. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/29351.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/29351.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Routine at 29351",
+"name": "Run Baby Run: Routine at 29351",
+"description": "Run Baby Run: Routine at 29351. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/29351.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 29351"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/29351.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="29330.html">29330</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#29351">Map</a></td>
+<td class="next">
+Next: <a href="29397.html">29397</a>
+</td>
+</tr>
+</table>
+<div class="description">29351: Play Siren</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="29201.html">Check_AllWrecked</a> and <a href="29301.html">Wreck_ChaseCar</a>.
+</div>
+<div class="paragraph">
+Plays a siren which rises and falls twice. The BASIC program also calls this, as part of the opening tune.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Siren</td>
+<td class="address-2"><span id="29351"></span>29351</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="1">Set a counter for 2 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Siren_Loop</td>
+<td class="address-2"><span id="29353"></span>29353</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the repeat counter on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="29354"></span>
+<div class="comments">
+<div class="paragraph">
+The first half of the siren rises.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29354"></span>29354</td>
+<td class="instruction">LD A,100</td>
+<td class="comment-1" rowspan="1">Set a counter for 100 notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29356"></span>29356</td>
+<td class="instruction">LD HL,120</td>
+<td class="comment-1" rowspan="1">Set the pitch to 0120.</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Siren_Rising_Loop</td>
+<td class="address-2"><span id="29359"></span>29359</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash the pitch and the note counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29360"></span>29360</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29361"></span>29361</td>
+<td class="instruction">LD DE,1</td>
+<td class="comment-1" rowspan="1">Set the length of the note to 2 cycles.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29364"></span>29364</td>
+<td class="instruction">CALL <a href="25501.html">Play_Tone</a></td>
+<td class="comment-1" rowspan="1">Call <a href="25501.html">Play_Tone</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29367"></span>29367</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="2">Restore the note counter and the pitch from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29368"></span>29368</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29369"></span>29369</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Raise the note, by taking one off the pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29370"></span>29370</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the note counter by one, and jump back to <a href="29351.html#29359">Play_Siren_Rising_Loop</a> until they've all played.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29371"></span>29371</td>
+<td class="instruction">JR NZ,<a href="29351.html#29359">Play_Siren_Rising_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="29373"></span>
+<div class="comments">
+<div class="paragraph">
+The second half falls.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29373"></span>29373</td>
+<td class="instruction">LD A,100</td>
+<td class="comment-1" rowspan="1">Set a counter for 100 notes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29375"></span>29375</td>
+<td class="instruction">LD HL,120</td>
+<td class="comment-1" rowspan="1">Set the pitch to 0120.</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Siren_Falling_Loop</td>
+<td class="address-2"><span id="29378"></span>29378</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash the pitch and the note counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29379"></span>29379</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29380"></span>29380</td>
+<td class="instruction">LD DE,1</td>
+<td class="comment-1" rowspan="1">Set the length of the note to 2 cycles.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29383"></span>29383</td>
+<td class="instruction">CALL <a href="25501.html">Play_Tone</a></td>
+<td class="comment-1" rowspan="1">Call <a href="25501.html">Play_Tone</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29386"></span>29386</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="2">Restore the note counter and the pitch from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29387"></span>29387</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29388"></span>29388</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Lower the note, by adding one to the pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29389"></span>29389</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the note counter by one, and jump back to <a href="29351.html#29378">Play_Siren_Falling_Loop</a> until they've all played.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29390"></span>29390</td>
+<td class="instruction">JR NZ,<a href="29351.html#29378">Play_Siren_Falling_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29392"></span>29392</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the repeat counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29393"></span>29393</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the repeat counter by one, and jump back to <a href="29351.html#29353">Play_Siren_Loop</a> until both have played.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29394"></span>29394</td>
+<td class="instruction">JR NZ,<a href="29351.html#29353">Play_Siren_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29396"></span>29396</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="29330.html">29330</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#29351">Map</a></td>
+<td class="next">
+Next: <a href="29397.html">29397</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../../asm/72A7.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

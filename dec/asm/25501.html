@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Routine at 25501</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Routine at 25501. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Routine at 25501" />
+<meta property="og:description" content="Run Baby Run: Routine at 25501. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/25501.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/25501.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Routine at 25501",
+"name": "Run Baby Run: Routine at 25501",
+"description": "Run Baby Run: Routine at 25501. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/25501.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 25501"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/25501.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="23755.html">23755</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#25501">Map</a></td>
+<td class="next">
+Next: <a href="25566.html">25566</a>
+</td>
+</tr>
+</table>
+<div class="description">25501: Play Tone</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="25801.html">Fire_Gun</a>, <a href="28757.html">Play_EngineSound</a>, <a href="29330.html">Play_CrashSound</a> and <a href="29351.html">Play_Siren</a>.
+</div>
+<div class="paragraph">
+Plays a tone. This is a copy of the start of <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/949.html">BEEPER</a>, without the instruction that disables interrupts, so that key presses are still noticed. It only handles the first half cycle, and the ROM's own routine does the rest.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Number of cycles to play, less one</td>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pitch, where a higher value is a lower note</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="25501"></span>
+<div class="comments">
+<div class="paragraph">
+Work out how far into the ROM's timing loop to jump, from the bottom two bits of the pitch.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Tone</td>
+<td class="address-2"><span id="25501"></span>25501</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">Keep a copy of the low byte of the pitch in <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25502"></span>25502</td>
+<td class="instruction">SRL L</td>
+<td class="comment-1" rowspan="2">Divide the low byte of the pitch by four.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25504"></span>25504</td>
+<td class="instruction">SRL L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25506"></span>25506</td>
+<td class="instruction">CPL</td>
+<td class="comment-1" rowspan="1">Flip the bits of the copy, so that a bigger remainder gives a longer delay.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25507"></span>25507</td>
+<td class="instruction">AND %00000011</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25509"></span>25509</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="4">Point <span class="register">IX</span> at <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/949.html&#35;977">BE-IX+3</a>, plus the remainder.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25510"></span>25510</td>
+<td class="instruction">LD B,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25512"></span>25512</td>
+<td class="instruction">LD IX,977</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25516"></span>25516</td>
+<td class="instruction">ADD IX,BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="25518"></span>
+<div class="comments">
+<div class="paragraph">
+The border shouldn't change colour while the tone plays.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25518"></span>25518</td>
+<td class="instruction">LD A,(23624)</td>
+<td class="comment-1" rowspan="1">Fetch the border colour from <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23624.html">BORDCR</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25521"></span>25521</td>
+<td class="instruction">AND %00111000</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-5, which hold the colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25523"></span>25523</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="3">Move the colour down to bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25524"></span>25524</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25525"></span>25525</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25526"></span>25526</td>
+<td class="instruction">OR %00001000</td>
+<td class="comment-1" rowspan="1">Set bit 3, to keep the MIC output off.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25528"></span>25528</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="3">Fine tune the length of the half cycle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25529"></span>25529</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25530"></span>25530</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25531"></span>25531</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="2">Allow for the loops below testing for zero after counting down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25532"></span>25532</td>
+<td class="instruction">INC C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="25533"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for half a cycle.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Tone_Delay</td>
+<td class="address-2"><span id="25533"></span>25533</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Decrease the low byte of the delay by one, and jump back to <a href="25501.html#25533">Play_Tone_Delay</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25534"></span>25534</td>
+<td class="instruction">JR NZ,<a href="25501.html#25533">Play_Tone_Delay</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25536"></span>25536</td>
+<td class="instruction">LD C,63</td>
+<td class="comment-1" rowspan="1">Reset the low byte of the delay to 63.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25538"></span>25538</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="2">Jump to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/949.html&#35;982">BE-H&amp;amp;L-LP</a> if there's any more of the high byte of the delay left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25539"></span>25539</td>
+<td class="instruction">JP NZ,982</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="25542"></span>
+<div class="comments">
+<div class="paragraph">
+Move the speaker.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25542"></span>25542</td>
+<td class="instruction">XOR %00010000</td>
+<td class="comment-1" rowspan="1">Flip bit 4, which is the speaker.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25544"></span>25544</td>
+<td class="instruction">OUT (254),A</td>
+<td class="comment-1" rowspan="1">Send <span class="register">A</span> to the speaker and the border.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25546"></span>25546</td>
+<td class="instruction">LD B,H</td>
+<td class="comment-1" rowspan="1">Reset the high byte of the delay.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25547"></span>25547</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Keep a copy of the speaker state in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25548"></span>25548</td>
+<td class="instruction">BIT 4,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="25501.html#25561">Play_Tone_SecondHalf</a> if the speaker has just been switched on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25550"></span>25550</td>
+<td class="instruction">JR NZ,<a href="25501.html#25561">Play_Tone_SecondHalf</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="25552"></span>
+<div class="comments">
+<div class="paragraph">
+The first half cycle always switches the speaker on, so this is never reached.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25552"></span>25552</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="25501.html#25565">Play_Tone_Return</a> if there are no more cycles to play.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25553"></span>25553</td>
+<td class="instruction">OR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25554"></span>25554</td>
+<td class="instruction">JR Z,<a href="25501.html#25565">Play_Tone_Return</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25556"></span>25556</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">Restore the speaker state to <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25557"></span>25557</td>
+<td class="instruction">LD C,L</td>
+<td class="comment-1" rowspan="1">Reset the low byte of the delay.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25558"></span>25558</td>
+<td class="instruction">DEC DE</td>
+<td class="comment-1" rowspan="1">Decrease the cycle counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25559"></span>25559</td>
+<td class="instruction">JP (IX)</td>
+<td class="comment-1" rowspan="1">Jump into the ROM's timing loop for the next half cycle.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="25561"></span>
+<div class="comments">
+<div class="paragraph">
+The speaker is on, so carry on with the second half of this cycle.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Tone_SecondHalf</td>
+<td class="address-2"><span id="25561"></span>25561</td>
+<td class="instruction">LD C,L</td>
+<td class="comment-1" rowspan="2">Reset the low byte of the delay, plus one to balance the timing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25562"></span>25562</td>
+<td class="instruction">INC C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="25563"></span>25563</td>
+<td class="instruction">JP (IX)</td>
+<td class="comment-1" rowspan="1">Jump into the ROM's timing loop, which finishes the tone and returns.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="25565"></span>
+<div class="comments">
+<div class="paragraph">
+This would be the end of the tone, but it's never reached.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Tone_Return</td>
+<td class="address-2"><span id="25565"></span>25565</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="23755.html">23755</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#25501">Map</a></td>
+<td class="next">
+Next: <a href="25566.html">25566</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../../asm/639D.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

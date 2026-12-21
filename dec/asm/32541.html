@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Routine at 32541</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Routine at 32541. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Routine at 32541" />
+<meta property="og:description" content="Run Baby Run: Routine at 32541. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/32541.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/32541.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Routine at 32541",
+"name": "Run Baby Run: Routine at 32541",
+"description": "Run Baby Run: Routine at 32541. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/32541.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 32541"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/32541.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32500.html">32500</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32541">Map</a></td>
+<td class="next">
+Next: <a href="32597.html">32597</a>
+</td>
+</tr>
+</table>
+<div class="description">32541: Print Maze Name</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="27201.html">Draw_Walls</a>.
+</div>
+<div class="paragraph">
+Prints the name of the maze on one of its walls. The length, the position and the address of the name are changed for each maze.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_MazeName</td>
+<td class="address-2"><span id="32541"></span>32541</td>
+<td class="instruction">LD A,14</td>
+<td class="comment-1" rowspan="1">Set a counter for the number of characters.</td>
+</tr>
+<tr>
+<td class="asm-label">Print_MazeName_Position</td>
+<td class="address-1"><span id="32543"></span>32543</td>
+<td class="instruction">LD DE,16483</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the position of the name on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label">Print_MazeName_Address</td>
+<td class="address-1"><span id="32546"></span>32546</td>
+<td class="instruction">LD HL,31653</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the name of the maze.</td>
+</tr>
+<tr>
+<td class="asm-label">Print_MazeName_Loop</td>
+<td class="address-2"><span id="32549"></span>32549</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Stash the screen address on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="32550"></span>
+<div class="comments">
+<div class="paragraph">
+The high byte of the character address comes first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32550"></span>32550</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">Load the high byte of the character address into <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32551"></span>32551</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move on to the low byte, and stash the name pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32552"></span>32552</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32553"></span>32553</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="3">Load the low byte into <span class="register">C</span>, and copy the address to <span class="register">HL</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32554"></span>32554</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32555"></span>32555</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="32556"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the character.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32556"></span>32556</td>
+<td class="instruction">LDI</td>
+<td class="comment-1" rowspan="12">Copy the top four pixel rows to the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32558"></span>32558</td>
+<td class="instruction">DEC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32559"></span>32559</td>
+<td class="instruction">INC D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32560"></span>32560</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32562"></span>32562</td>
+<td class="instruction">DEC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32563"></span>32563</td>
+<td class="instruction">INC D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32564"></span>32564</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32566"></span>32566</td>
+<td class="instruction">DEC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32567"></span>32567</td>
+<td class="instruction">INC D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32568"></span>32568</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32570"></span>32570</td>
+<td class="instruction">DEC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32571"></span>32571</td>
+<td class="instruction">INC D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32572"></span>32572</td>
+<td class="instruction">LDI</td>
+<td class="comment-1" rowspan="10">Copy the bottom four pixel rows to the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32574"></span>32574</td>
+<td class="instruction">DEC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32575"></span>32575</td>
+<td class="instruction">INC D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32576"></span>32576</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32578"></span>32578</td>
+<td class="instruction">DEC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32579"></span>32579</td>
+<td class="instruction">INC D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32580"></span>32580</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32582"></span>32582</td>
+<td class="instruction">DEC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32583"></span>32583</td>
+<td class="instruction">INC D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32584"></span>32584</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32586"></span>32586</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the name pointer from the stack, and move on to the next character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32587"></span>32587</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32588"></span>32588</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore the screen address from the stack, and move right by one cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32589"></span>32589</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32590"></span>32590</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the character counter by one, and jump back to <a href="32541.html#32549">Print_MazeName_Loop</a> until the name is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32591"></span>32591</td>
+<td class="instruction">JR NZ,<a href="32541.html#32549">Print_MazeName_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="32593"></span>
+<div class="comments">
+<div class="paragraph">
+<a href="32500.html">Draw_MazeColours</a> left the map pointer on the stack.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32593"></span>32593</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Discard the map pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32594"></span>32594</td>
+<td class="instruction">JP <a href="27301.html">Initialise_Maze</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="27301.html">Initialise_Maze</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32500.html">32500</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32541">Map</a></td>
+<td class="next">
+Next: <a href="32597.html">32597</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../../asm/7F1D.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

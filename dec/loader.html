@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Loading Code</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Loading Code. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Loading Code" />
+<meta property="og:description" content="Run Baby Run: Loading Code. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/loader.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/loader.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Loading Code",
+"name": "Run Baby Run: Loading Code",
+"description": "Run Baby Run: Loading Code. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/loader.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Loading Code"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/loader.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Loader">
+<table class="header">
+<tr>
+<td class="logo"><a href="index.html"><img alt="logo" src="images/logo.png" /></a></td>
+<td class="page-header">Loading Code</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#loader">Loader</a></li>
+</ul>
+<div><span id="loader"></span></div>
+<div class="box box-1">
+<div class="box-title">Loader</div>
+<div class="paragraph">
+<code>
+<div>  10 CLEAR 25500</div>
+<div> 180 BORDER 6: INK 0: PAPER 6: CLS </div>
+<div> 190 POKE 23659,0: PRINT AT 21,0</div>
+<div> 200 LOAD ""SCREEN$ : PRINT AT 21,0</div>
+<div> 220 LOAD ""CODE </div>
+<div> 320 PRINT FLASH 1;AT 0,9;"STOP THE TAPE"</div>
+<div> 330 LET a=1</div>
+<div> 340 FOR n=0 TO 2: RANDOMIZE USR 29351: RANDOMIZE USR 29330: NEXT n</div>
+<div> 370 GO TO 560</div>
+<div> 380 RANDOMIZE USR 30996</div>
+<div> 390 FOR n=0 TO 250: NEXT n</div>
+<div> 400 BORDER 6: PAPER 6: INK 0: POKE 23659,2: CLS : POKE 23659,0</div>
+<div> 420 PRINT "RUN BABY RUN","RUN BABY RUN",,,"DRIVER 1","DRIVER 2"</div>
+<div> 430 FOR n=0 TO 14 STEP 2: PRINT AT n+4,0;"SCORE","SCORE": NEXT n</div>
+<div> 440 PRINT AT 21,0;"Press any key"</div>
+<div> 445 LET sc=INT ((PEEK 26093+256*PEEK 26094)*sp): LET x=INT (sc/256): LET y=sc-x*256</div>
+<div> 450 IF a=1 THEN LET a=2: PRINT FLASH 1;AT 4,0;"SCORE": GO TO 510</div>
+<div> 460 LET a=1: PRINT FLASH 1;AT 4,16;"SCORE"</div>
+<div> 470 FOR n=32636 TO 32621 STEP -1: POKE n+2,PEEK n: NEXT n</div>
+<div> 480 POKE 32621,y: POKE 32622,x</div>
+<div> 490 GO TO 530</div>
+<div> 510 FOR n=32616 TO 32601 STEP -1: POKE n+2,PEEK n: NEXT n</div>
+<div> 520 POKE 32601,y: POKE 32602,x</div>
+<div> 530 FOR n=0 TO 14 STEP 2: PRINT AT n+4,23;PEEK (32621+n)+256*PEEK (32622+n);AT n+4,7;PEEK (32601+n)+256*PEEK (32602+n): NEXT n</div>
+<div> 550 PAUSE 0</div>
+<div> 560 POKE 23659,2: CLS : POKE 23659,0</div>
+<div> 570 PRINT AT 10,6;"SELECT SPEED 1 to 8"</div>
+<div> 580 POKE 23560,0: PAUSE 0: LET s=PEEK 23560: IF s<=48 OR s>=57 THEN GO TO 580</div>
+<div> 590 POKE 31069,69-s: POKE 31094,66-s: POKE 31119,65-s: POKE 31144,67-s: POKE 31169,68-s</div>
+<div> 600 LET sp=s-48: LET sp=1+sp/10</div>
+<div> 610 GO TO 380</div>
+</code>
+</div>
+</div>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../loader.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

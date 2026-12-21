@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Game status buffer entry at 65F5</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Game status buffer entry at 65F5. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Game status buffer entry at 65F5" />
+<meta property="og:description" content="Run Baby Run: Game status buffer entry at 65F5. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/65F5.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/65F5.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Game status buffer entry at 65F5",
+"name": "Run Baby Run: Game status buffer entry at 65F5",
+"description": "Run Baby Run: Game status buffer entry at 65F5. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/65F5.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at 65F5"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/65F5.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="65F4.html">65F4</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#65f5">Map</a></td>
+<td class="next">
+Next: <a href="65FC.html">65FC</a>
+</td>
+</tr>
+</table>
+<div class="description">65F5: Car States</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+What each of the seven pursuing cars is doing. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Value</th>
+<th colspan="1" rowspan="1">State</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">00</td>
+<td class="centre" colspan="1" rowspan="1">Parked</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">01</td>
+<td class="centre" colspan="1" rowspan="1">Following the player</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">02</td>
+<td class="centre" colspan="1" rowspan="1">Wrecked (or firing, for the gun car)</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ChaseCar_First_State</td>
+<td class="address-1"><span id="65f5"></span>65F5</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">The first chase car.</td>
+</tr>
+<tr>
+<td class="asm-label">ChaseCar_Second_State</td>
+<td class="address-1"><span id="65f6"></span>65F6</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">The second chase car.</td>
+</tr>
+<tr>
+<td class="asm-label">ChaseCar_Third_State</td>
+<td class="address-1"><span id="65f7"></span>65F7</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">The third chase car.</td>
+</tr>
+<tr>
+<td class="asm-label">ChaseCar_Fourth_State</td>
+<td class="address-1"><span id="65f8"></span>65F8</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">The fourth chase car.</td>
+</tr>
+<tr>
+<td class="asm-label">ChaseCar_Fifth_State</td>
+<td class="address-1"><span id="65f9"></span>65F9</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">The fifth chase car.</td>
+</tr>
+<tr>
+<td class="asm-label">ChaseCar_Sixth_State</td>
+<td class="address-1"><span id="65fa"></span>65FA</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">The sixth chase car.</td>
+</tr>
+<tr>
+<td class="asm-label">GunCar_State</td>
+<td class="address-1"><span id="65fb"></span>65FB</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">The gun car.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="65F4.html">65F4</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#65f5">Map</a></td>
+<td class="next">
+Next: <a href="65FC.html">65FC</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../dec/asm/26101.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

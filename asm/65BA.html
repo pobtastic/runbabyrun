@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Data at 65BA</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Data at 65BA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Data at 65BA" />
+<meta property="og:description" content="Run Baby Run: Data at 65BA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/65BA.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/65BA.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Data at 65BA",
+"name": "Run Baby Run: Data at 65BA",
+"description": "Run Baby Run: Data at 65BA. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/65BA.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 65BA"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/asm/65BA.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="65A6.html">65A6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#65ba">Map</a></td>
+<td class="next">
+Next: <a href="65CE.html">65CE</a>
+</td>
+</tr>
+</table>
+<div class="description">65BA: Graphics: Car Facing Down</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The two halves of a car facing down. Every car in the game uses this picture. The screen address before each half is set by <a href="6AA5.html">Initialise_Maze</a>, but nothing reads it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="65ba"></span>
+<div class="comments">
+<div class="paragraph">
+<img alt="car-facing-down" src="../images/udgs/car-facing-down.png" />
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_CarFacingDown</td>
+<td class="address-1"><span id="65ba"></span>65BA</td>
+<td class="instruction">DEFW $50C1</td>
+<td class="comment-1" rowspan="1">Screen address for the front of the car.</td>
+</tr>
+<tr>
+<td class="asm-label">CarFacingDown_Front</td>
+<td class="address-1"><span id="65bc"></span>65BC</td>
+<td class="instruction">DEFB $BD,$FF,$81,$81,$FF,$FF,$FF,$7E</td>
+<td class="comment-1" rowspan="1">Front: <img alt="udg26044_69x4" src="../images/udgs/udg26044_69x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label">CarFacingDown_RearPosition</td>
+<td class="address-1"><span id="65c4"></span>65C4</td>
+<td class="instruction">DEFW $50E1</td>
+<td class="comment-1" rowspan="1">Screen address for the rear of the car.</td>
+</tr>
+<tr>
+<td class="asm-label">CarFacingDown_Rear</td>
+<td class="address-1"><span id="65c6"></span>65C6</td>
+<td class="instruction">DEFB $00,$00,$7E,$FF,$81,$C3,$BD,$BD</td>
+<td class="comment-1" rowspan="1">Rear: <img alt="udg26054_69x4" src="../images/udgs/udg26054_69x4.png" /></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="65A6.html">65A6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#65ba">Map</a></td>
+<td class="next">
+Next: <a href="65CE.html">65CE</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../dec/asm/26042.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>
