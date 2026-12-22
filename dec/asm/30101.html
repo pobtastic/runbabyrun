@@ -477,6 +477,16 @@ Move the front of the car up.
 <td class="instruction">JR NZ,<a href="30101.html#30199">Move_Player_Up_PreviousThird_Loop</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="30203"></span>
+<div class="comments">
+<div class="paragraph">
+Moving up a row takes 32 off the position. If this crosses into the third above, then it also takes off the last of the eight pixel rows.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Move_Player_Up_NextRow</td>
 <td class="address-2"><span id="30203"></span>30203</td>
 <td class="instruction">PUSH BC</td>
@@ -674,6 +684,16 @@ Draw the rear of the car.
 <td class="asm-label"></td>
 <td class="address-1"><span id="30253"></span>30253</td>
 <td class="instruction">JR NZ,<a href="30101.html#30248">Move_Player_Up_DrawRear_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30255"></span>
+<div class="comments">
+<div class="paragraph">
+The car has either moved up, or been stopped by a wall.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Move_Player_Up_Return</td>

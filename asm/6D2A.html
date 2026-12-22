@@ -224,6 +224,16 @@ See whether it's time for the next car to start.
 <td class="instruction">LD (HL),$01</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6d41"></span>
+<div class="comments">
+<div class="paragraph">
+The second chase car sets off 13 turns after the first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Start_ChaseCar_Second</td>
 <td class="address-2"><span id="6d41"></span>6D41</td>
 <td class="instruction">LD HL,$001B</td>
@@ -254,6 +264,16 @@ See whether it's time for the next car to start.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6d4c"></span>6D4C</td>
 <td class="instruction">LD (HL),$01</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6d4e"></span>
+<div class="comments">
+<div class="paragraph">
+The third chase car sets off 0F turns after the second.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Start_ChaseCar_Third</td>
@@ -288,6 +308,16 @@ See whether it's time for the next car to start.
 <td class="instruction">LD (HL),$01</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6d5b"></span>
+<div class="comments">
+<div class="paragraph">
+There's a longer gap of 23 turns before the fourth chase car.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Start_ChaseCar_Fourth</td>
 <td class="address-2"><span id="6d5b"></span>6D5B</td>
 <td class="instruction">LD HL,$004D</td>
@@ -318,6 +348,16 @@ See whether it's time for the next car to start.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6d66"></span>6D66</td>
 <td class="instruction">LD (HL),$01</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6d68"></span>
+<div class="comments">
+<div class="paragraph">
+The fifth chase car sets off 17 turns after the fourth.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Start_ChaseCar_Fifth</td>
@@ -352,6 +392,16 @@ See whether it's time for the next car to start.
 <td class="instruction">LD (HL),$01</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6d75"></span>
+<div class="comments">
+<div class="paragraph">
+The sixth chase car sets off 1D turns after the fifth.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Start_ChaseCar_Sixth</td>
 <td class="address-2"><span id="6d75"></span>6D75</td>
 <td class="instruction">LD HL,$0081</td>
@@ -384,6 +434,16 @@ See whether it's time for the next car to start.
 <td class="instruction">LD (HL),$01</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6d82"></span>
+<div class="comments">
+<div class="paragraph">
+The gun car sets off on the same turn as the sixth chase car.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Start_GunCar</td>
 <td class="address-2"><span id="6d82"></span>6D82</td>
 <td class="instruction">LD HL,$0081</td>
@@ -414,6 +474,16 @@ See whether it's time for the next car to start.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6d8d"></span>6D8D</td>
 <td class="instruction">LD (HL),$01</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6d8f"></span>
+<div class="comments">
+<div class="paragraph">
+The gun car only follows the player for a short time, so see if it's time to send it back to the entrance.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Test_ParkGunCar</td>

@@ -117,6 +117,18 @@ Makes the ticking sound of the engine. This is also what sets the speed of the g
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="7055"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/engine.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/engine.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Play_EngineSound</td>
 <td class="address-2"><span id="7055"></span>7055</td>
 <td class="instruction">LD HL,$0C78</td>
@@ -268,6 +280,16 @@ Make the game slightly faster for the next turn.
 <td class="address-1"><span id="7079"></span>7079</td>
 <td class="instruction">INC BC</td>
 <td class="comment-1" rowspan="1">Put the length back to 0001, as it can't get any shorter.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="707a"></span>
+<div class="comments">
+<div class="paragraph">
+The new length can't be zero here, as that would make the loop at <a href="7055.html#7063">Play_EngineSound_Pause_Loop</a> count through all 10000 values.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Play_EngineSound_StorePause</td>

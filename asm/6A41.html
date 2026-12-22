@@ -298,6 +298,16 @@ The low byte of this address is changed for each maze.
 <td class="instruction">JR NZ,<a href="6A41.html#6a66">Draw_Walls_Tile_Loop</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6a6d"></span>
+<div class="comments">
+<div class="paragraph">
+The cell is done, whether it was wall or road, so move on to the next one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Draw_Walls_NextColumn</td>
 <td class="address-2"><span id="6a6d"></span>6A6D</td>
 <td class="instruction">POP HL</td>
@@ -383,6 +393,16 @@ Move down to the next character row.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6a80"></span>6A80</td>
 <td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6a81"></span>
+<div class="comments">
+<div class="paragraph">
+The screen address is ready for the next row, so see if there are any left.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Draw_Walls_NextRow</td>

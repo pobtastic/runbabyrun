@@ -150,6 +150,16 @@ Draws a warning triangle over one half of a wrecked car. It's left blank on one 
 <td class="comment-1" rowspan="1">Write 01 to *<a href="65F4.html">WarningTriangle_Counter</a>, to start again.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="72e4"></span>
+<div class="comments">
+<div class="paragraph">
+The counter is now between 01 and 05, and one of those values leaves the cell blank.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Draw_WarningTriangle_TestBlank</td>
 <td class="address-2"><span id="72e4"></span>72E4</td>
 <td class="instruction">LD A,(HL)</td>
@@ -382,6 +392,16 @@ Leave the cell blank this time.
 <td class="asm-label"></td>
 <td class="address-1"><span id="731d"></span>731D</td>
 <td class="instruction">JR NZ,<a href="72D9.html#7318">Draw_WarningTriangle_Blank_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="731f"></span>
+<div class="comments">
+<div class="paragraph">
+The cell now holds either the triangle or nothing at all.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Draw_WarningTriangle_Return</td>

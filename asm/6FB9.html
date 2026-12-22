@@ -203,6 +203,16 @@ Draws a flickering warning triangle over both halves of each wrecked chase car.
 <td class="instruction">NOP</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6fd7"></span>
+<div class="comments">
+<div class="paragraph">
+The second chase car is next.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Draw_Wrecks_SecondCar</td>
 <td class="address-2"><span id="6fd7"></span>6FD7</td>
 <td class="instruction">LD HL,$65F6</td>
@@ -299,6 +309,16 @@ Draws a flickering warning triangle over both halves of each wrecked chase car.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ff4"></span>6FF4</td>
 <td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6ff5"></span>
+<div class="comments">
+<div class="paragraph">
+The third chase car is next.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Draw_Wrecks_ThirdCar</td>
@@ -399,6 +419,16 @@ Draws a flickering warning triangle over both halves of each wrecked chase car.
 <td class="instruction">NOP</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="7013"></span>
+<div class="comments">
+<div class="paragraph">
+The fourth chase car is next.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Draw_Wrecks_FourthCar</td>
 <td class="address-2"><span id="7013"></span>7013</td>
 <td class="instruction">LD HL,$65F8</td>
@@ -497,6 +527,16 @@ Draws a flickering warning triangle over both halves of each wrecked chase car.
 <td class="instruction">NOP</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="7031"></span>
+<div class="comments">
+<div class="paragraph">
+The fifth chase car is next. The sixth one isn't checked here, as <a href="7211.html">Check_AllWrecked</a> draws its triangles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Draw_Wrecks_FifthCar</td>
 <td class="address-2"><span id="7031"></span>7031</td>
 <td class="instruction">LD HL,$65F9</td>
@@ -593,6 +633,16 @@ Draws a flickering warning triangle over both halves of each wrecked chase car.
 <td class="asm-label"></td>
 <td class="address-1"><span id="704e"></span>704E</td>
 <td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="704f"></span>
+<div class="comments">
+<div class="paragraph">
+All of the wrecks are drawn, so carry on with the cars which are still moving.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Draw_Wrecks_Finish</td>

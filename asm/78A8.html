@@ -160,6 +160,16 @@ Draws both halves of a car and colours them in. <a href="6DDE.html">Redraw_Cars<
 <td class="instruction">PUSH BC</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="78b5"></span>
+<div class="comments">
+<div class="paragraph">
+The direction is still in <span class="register">A</span>, so try the next one. Only one of these four tests can match.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Draw_Car_TestRight</td>
 <td class="address-2"><span id="78b5"></span>78B5</td>
 <td class="instruction">CP $02</td>
@@ -193,6 +203,16 @@ Draws both halves of a car and colours them in. <a href="6DDE.html">Redraw_Cars<
 <td class="instruction">PUSH BC</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="78c1"></span>
+<div class="comments">
+<div class="paragraph">
+See if the car is facing down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Draw_Car_TestDown</td>
 <td class="address-2"><span id="78c1"></span>78C1</td>
 <td class="instruction">CP $03</td>
@@ -224,6 +244,16 @@ Draws both halves of a car and colours them in. <a href="6DDE.html">Redraw_Cars<
 <td class="asm-label"></td>
 <td class="address-1"><span id="78cc"></span>78CC</td>
 <td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="78cd"></span>
+<div class="comments">
+<div class="paragraph">
+Left is the only direction which hasn't been tried.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Draw_Car_TestLeft</td>

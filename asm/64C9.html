@@ -362,6 +362,11 @@ The shot has missed the player, so show it for a moment.
 <div class="paragraph">
 Two short clicks make the sound of the shot.
 </div>
+<div class="paragraph">
+<audio controls="" src="../audio/shot.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/shot.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
 </div>
 </td>
 </tr>
@@ -733,6 +738,16 @@ There was no wall here, so move the shot up to the next character row.
 <td class="asm-label"></td>
 <td class="address-1"><span id="656a"></span>656A</td>
 <td class="instruction">JR NZ,<a href="64C9.html#6568">Fire_Gun_PreviousThird_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="656c"></span>
+<div class="comments">
+<div class="paragraph">
+Moving up a row takes 20 off the position. If this crosses into the third above, then it also takes off the last of the eight pixel rows.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Fire_Gun_StorePosition</td>

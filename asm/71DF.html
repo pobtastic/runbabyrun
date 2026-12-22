@@ -147,6 +147,16 @@ Adds up the points for the wrecked chase cars when the player crashes. Only the 
 <td class="comment-1" rowspan="1">Restore the state pointer from the stack.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="71ec"></span>
+<div class="comments">
+<div class="paragraph">
+See if the second chase car adds to the score.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Score_Wrecks_SecondCar</td>
 <td class="address-2"><span id="71ec"></span>71EC</td>
 <td class="instruction">INC HL</td>
@@ -184,6 +194,16 @@ Adds up the points for the wrecked chase cars when the player crashes. Only the 
 <td class="address-1"><span id="71f6"></span>71F6</td>
 <td class="instruction">POP HL</td>
 <td class="comment-1" rowspan="1">Restore the state pointer from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="71f7"></span>
+<div class="comments">
+<div class="paragraph">
+See if the third chase car adds to the score.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Score_Wrecks_ThirdCar</td>
@@ -225,6 +245,16 @@ Adds up the points for the wrecked chase cars when the player crashes. Only the 
 <td class="comment-1" rowspan="1">Restore the state pointer from the stack.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="7202"></span>
+<div class="comments">
+<div class="paragraph">
+See if the fourth chase car adds to the score. This is the last one to be counted.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Score_Wrecks_FourthCar</td>
 <td class="address-2"><span id="7202"></span>7202</td>
 <td class="instruction">INC HL</td>
@@ -262,6 +292,16 @@ Adds up the points for the wrecked chase cars when the player crashes. Only the 
 <td class="address-1"><span id="720c"></span>720C</td>
 <td class="instruction">POP HL</td>
 <td class="comment-1" rowspan="1">Restore the state pointer from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="720d"></span>
+<div class="comments">
+<div class="paragraph">
+All four cars have been counted.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Score_Wrecks_Finish</td>

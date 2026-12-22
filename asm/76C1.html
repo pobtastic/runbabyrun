@@ -477,6 +477,16 @@ Move the front of the car down.
 <td class="instruction">JR NZ,<a href="76C1.html#7723">Move_Player_Down_NextThird_Loop</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="7727"></span>
+<div class="comments">
+<div class="paragraph">
+Moving down a row adds 20 to the position. If this crosses into the third below, then it also adds the last of the eight pixel rows.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Move_Player_Down_NextRow</td>
 <td class="address-2"><span id="7727"></span>7727</td>
 <td class="instruction">PUSH BC</td>
@@ -674,6 +684,16 @@ Draw the rear of the car.
 <td class="asm-label"></td>
 <td class="address-1"><span id="7759"></span>7759</td>
 <td class="instruction">JR NZ,<a href="76C1.html#7754">Move_Player_Down_DrawRear_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="775b"></span>
+<div class="comments">
+<div class="paragraph">
+The car has either moved down, or been stopped by a wall.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Move_Player_Down_Return</td>

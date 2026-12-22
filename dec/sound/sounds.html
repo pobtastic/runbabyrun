@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Run Baby Run: Sounds</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Run Baby Run: Sounds. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Run Baby Run: Sounds" />
+<meta property="og:description" content="Run Baby Run: Sounds. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/runbabyrun/sound/sounds.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/sound/sounds.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Run Baby Run: Sounds",
+"name": "Run Baby Run: Sounds",
+"description": "Run Baby Run: Sounds. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Run Baby Run",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/runbabyrun/sound/sounds.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/runbabyrun/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Run Baby Run"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Sounds"
+,"item": "https://skoolkit.arcadegeek.co.uk/runbabyrun/sound/sounds.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Sounds">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Sounds</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#crash">Crash</a></li>
+<li><a href="#engine">Engine</a></li>
+<li><a href="#maze-ready">Maze Ready</a></li>
+<li><a href="#shot">Shot</a></li>
+<li><a href="#siren">Siren</a></li>
+</ul>
+<div><span id="crash"></span></div>
+<div class="box box-1">
+<div class="box-title">Crash</div>
+<div class="paragraph">
+Played by <a href="../asm/29330.html">Play_CrashSound</a> when the player crashes or is shot. The BASIC program also
+uses it in the opening tune.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/crash.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/crash.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="engine"></span></div>
+<div class="box box-2">
+<div class="box-title">Engine</div>
+<div class="paragraph">
+Played by <a href="../asm/28757.html">Play_EngineSound</a> on every turn. The pause after each tick sets the speed of the
+game, and gets a little shorter every turn until the player crashes. This is the
+first turn of <a href="../graphics/locations.html#bolton-gas-works">Bolton Gas Works</a>, at speed
+4.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/engine.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/engine.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="maze-ready"></span></div>
+<div class="box box-1">
+<div class="box-title">Maze Ready</div>
+<div class="paragraph">
+Played at <a href="../asm/27301.html#27572">27572</a> when the maze has been drawn, and the game is waiting for a
+key.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/maze-ready.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/maze-ready.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="shot"></span></div>
+<div class="box box-2">
+<div class="box-title">Shot</div>
+<div class="paragraph">
+Played by <a href="../asm/25801.html">Fire_Gun</a> for each step of a <a href="../graphics/graphics.html#shot">shot</a> from the gun
+car. This is a full burst, which blows holes in four pieces of wall.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/shot.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/shot.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="siren"></span></div>
+<div class="box box-1">
+<div class="box-title">Siren</div>
+<div class="paragraph">
+Played by <a href="../asm/29351.html">Play_Siren</a> when a chase car is wrecked. It plays five times when the gun
+car sets off on its patrol. The BASIC program also uses it in the opening tune.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/siren.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/siren.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1983 Micro Gold &copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/runbabyrun/">Source code</a>.</div>
+<div><a href="../../sound/sounds.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>
