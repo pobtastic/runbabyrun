@@ -1,0 +1,5 @@
+# Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+GAME=runbabyrun
+SRCFILES=$(echo runbabyrun.skool {runbabyrun,analytics,bases,changelog,data,graphics,locations,pokes,sounds}.ref {dark,wide}.css)
+SKOOL2BINOPTS="-i 1343"
+WAVCONVERT="crash.wav engine.wav maze-ready.wav shot.wav siren.wav"

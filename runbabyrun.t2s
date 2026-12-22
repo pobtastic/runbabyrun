@@ -1,0 +1,13 @@
+; tap2sna.py file for Run Baby Run. Run
+;
+;   $ tap2sna.py @runbabyrun.t2s
+;
+; to create a Z80 snapshot.
+
+https://worldofspectrum.net/pub/sinclair/games/r/RunBabyRun.tzx.zip
+RunBabyRun.z80
+
+--tape-name "Run Baby Run.tzx"
+--tape-sum 2e1b2f2a4b4d4a5c4d9f8eb7575911ec
+--start 0x053F
+--sim-load-config finish-tape=1

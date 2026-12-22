@@ -1,0 +1,33 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Audio:crash:Crash]
+Played by #R$7292 when the player crashes or is shot. The BASIC program also
+uses it in the opening tune.
+
+#AUDIO0(crash.wav)(#INCLUDE(Crash))
+
+[Audio:engine:Engine]
+Played by #R$7055 on every turn. The pause after each tick sets the speed of the
+game, and gets a little shorter every turn until the player crashes. This is the
+first turn of #LINK(Locations#bolton-gas-works)(Bolton Gas Works), at speed
+#N$04.
+
+#AUDIO0(engine.wav)(#INCLUDE(Engine))
+
+[Audio:maze-ready:Maze Ready]
+Played at #R$6BB4 when the maze has been drawn, and the game is waiting for a
+key.
+
+#AUDIO0(maze-ready.wav)(#INCLUDE(MazeReady))
+
+[Audio:shot:Shot]
+Played by #R$64C9 for each step of a #LINK(Graphics#shot)(shot) from the gun
+car. This is a full burst, which blows holes in four pieces of wall.
+
+#AUDIO0(shot.wav)(#INCLUDE(Shot))
+
+[Audio:siren:Siren]
+Played by #R$72A7 when a chase car is wrecked. It plays five times when the gun
+car sets off on its patrol. The BASIC program also uses it in the opening tune.
+
+#AUDIO0(siren.wav)(#INCLUDE(Siren))

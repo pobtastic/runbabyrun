@@ -1,0 +1,73 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+; Every car in the game uses the same four pictures. Only the colour changes.
+
+[Graphics:player:Player]
+Drawn by #R$6AA5, using the pictures at #R$6592, #R$65A6, #R$65BA and #R$65CE.
+The car takes its colour from the road, in *#R$65E8.
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ =h Up | =h Right | =h Down | =h Left }
+{ #UDGARRAY1,$45,$04($6594;$659E)(car-facing-up)
+| #UDGARRAY2,$45,$04($65B2;$65A8)(car-facing-right)
+| #UDGARRAY1,$45,$04($65C6;$65BC)(car-facing-down)
+| #UDGARRAY2,$45,$04($65D0;$65DA)(car-facing-left) }
+UDGTABLE#
+
+[Graphics:chase-car:Chase Car]
+There are six of these, and they follow the player's trail. The colour is held
+at *#R$65EA.
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ =h Up | =h Right | =h Down | =h Left }
+{ #UDGARRAY1,$47,$04($6594;$659E)(chase-car-up)
+| #UDGARRAY2,$47,$04($65B2;$65A8)(chase-car-right)
+| #UDGARRAY1,$47,$04($65C6;$65BC)(chase-car-down)
+| #UDGARRAY2,$47,$04($65D0;$65DA)(chase-car-left) }
+UDGTABLE#
+
+[Graphics:gun-car:Gun Car]
+This starts firing up the screen, using #R$64C9, once the first five chase cars
+have been wrecked. The colour is held at *#R$65EB.
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ =h Up | =h Right | =h Down | =h Left }
+{ #UDGARRAY1,$46,$04($6594;$659E)(gun-car-up)
+| #UDGARRAY2,$46,$04($65B2;$65A8)(gun-car-right)
+| #UDGARRAY1,$46,$04($65C6;$65BC)(gun-car-down)
+| #UDGARRAY2,$46,$04($65D0;$65DA)(gun-car-left) }
+UDGTABLE#
+
+[Graphics:shot:Shot]
+Drawn by #R$64C9 as the gun car fires. It's a plain bar, so there's no picture
+stored for it.
+
+#UDGTABLE(default,centre)
+{ #PUSHS #POKES$4000,$00,$08,$0100;$5800,$05;$663A,$00;$663B,$40 #SIM(start=$64FA,stop=$650A,sp=$8000)#SCR$04,$00,$00,$01,$01(shot)#POPS }
+UDGTABLE#
+
+[Graphics:warning-triangle:Warning Triangle]
+Drawn by #R$72D9 over both halves of a wrecked car. It's left blank on one call
+out of every five, which makes it flicker. The code draws each row itself, so
+there's no picture stored for it.
+
+#UDGTABLE(default,centre)
+{ #PUSHS #POKES$65E8,$45 #SIM(start=$72E9,stop=$731F,de=$4000,sp=$8000)#SCR$04,$00,$00,$01,$01(warning-triangle)#POPS }
+UDGTABLE#
+
+[Graphics:wall-tiles:Wall Tiles]
+The wall patterns at #R$6CD4. Each maze has its own.
+
+#UDGTABLE(default,centre,centre)
+{ =h Maze | =h Tile }
+{ #LINK(Locations#bolton-gas-works)(Bolton Gas Works)
+| #UDG$6CD4,$56(wall-bolton-gas-works) }
+{ #LINK(Locations#huddersfield-foundry)(Huddersfield Foundry)
+| #UDG$6CDC,$38(wall-huddersfield-foundry) }
+{ #LINK(Locations#royal-albert-dock)(Royal Albert Dock)
+| #UDG$6CE4,$4D(wall-royal-albert-dock) }
+{ #LINK(Locations#grantham-scrap-yard)(Grantham Scrap Yard)
+| #UDG$6CEC,$06(wall-grantham-scrap-yard) }
+{ #LINK(Locations#oxford-brewery)(Oxford Brewery)
+| #UDG$6CF4,$3B(wall-oxford-brewery) }
+UDGTABLE#

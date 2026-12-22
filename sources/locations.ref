@@ -1,0 +1,45 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+; The pictures are drawn by the game's own routines, using the #MAZE macro
+; defined in runbabyrun.ctl.
+
+[Location:bolton-gas-works:Bolton Gas Works]
+The first maze, and also the slowest.
+
+The layout is at #R$7E2C, and the name on the walls is at #R$7EC5. The
+colours and the speed are set at #R$794D.
+
+#UDGTABLE { #MAZE$00(bolton-gas-works) } UDGTABLE#
+
+[Location:huddersfield-foundry:Huddersfield Foundry]
+The second maze.
+
+The layout is at #R$7D64, and the name on the walls is at #R$7DEB. The
+colours and the speed are set at #R$7966.
+
+#UDGTABLE { #MAZE$01(huddersfield-foundry) } UDGTABLE#
+
+[Location:royal-albert-dock:Royal Albert Dock]
+The third maze, and also the fastest.
+
+The layout is at #R$7C9C, and the name on the walls is at #R$7D27. The
+colours and the speed are set at #R$797F.
+
+#UDGTABLE { #MAZE$02(royal-albert-dock) } UDGTABLE#
+
+[Location:grantham-scrap-yard:Grantham Scrap Yard]
+The fourth maze.
+
+The layout is at #R$7BD4, and the name on the walls is at #R$7C6F. The
+colours and the speed are set at #R$7998.
+
+#UDGTABLE { #MAZE$03(grantham-scrap-yard) } UDGTABLE#
+
+[Location:oxford-brewery:Oxford Brewery]
+The fifth maze. The game goes back to
+#LINK(Locations#bolton-gas-works)(Bolton Gas Works) after this one.
+
+The layout is at #R$7B0C, and the name on the walls is at #R$7BA5. The
+colours and the speed are set at #R$79B1.
+
+#UDGTABLE { #MAZE$04(oxford-brewery) } UDGTABLE#
